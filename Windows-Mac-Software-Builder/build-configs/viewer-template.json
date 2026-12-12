@@ -1,5 +1,6 @@
 {
   "appId": "com.launchbox.viewer.template",
+  "electronLanguages": ["en", "pt", "es", "fr", "hi", "ar", "zh", "bn", "ru", "id"],
   "productName": "LaunchBox Viewer",
   "directories": {
     "output": "dist/viewer"

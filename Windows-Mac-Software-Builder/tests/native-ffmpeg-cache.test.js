@@ -120,8 +120,19 @@ test('binary, license and native CPU gate failures propagate instead of recompil
 test('archive links are rejected before extraction', t => {
   const f = fixture(t);
   const file = f.write(f.runtime, 'physical-file', 'payload');
-  fs.linkSync(file, path.join(f.runtime, 'hard-link'));
-  f.pack();
+  try {
+    fs.linkSync(file, path.join(f.runtime, 'hard-link'));
+    f.pack();
+  } catch (error) {
+    if (error.code !== 'EPERM' || error.syscall !== 'link') throw error;
+    // Managed Windows profiles can forbid creating hard links. Encode the
+    // actual tar link entry so the same pre-extraction rejection is exercised.
+    const header = new (require('tar').Header)({ type: 'Link', path: 'hard-link',
+      linkpath: 'physical-file', size: 0, mode: 0o644 });
+    const archive = Buffer.alloc(1536);
+    header.encode(archive);
+    fs.writeFileSync(f.archive, require('node:zlib').gzipSync(archive));
+  }
   assert.throws(() => verifyNativeCache('windows-x64', f.archive, { projectRoot: f.projectRoot, checker() { assert.fail('Must not reach native checker'); } }), /only physical files and directories/);
 });
 

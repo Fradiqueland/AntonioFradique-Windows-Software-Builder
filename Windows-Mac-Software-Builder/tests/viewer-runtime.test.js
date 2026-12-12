@@ -111,7 +111,7 @@ function harness(overrides = {}) {
     attachMedia(video) { this.video = video; }
     destroy() { this.destroyed = true; }
   }
-  const window = new Element('window'); Object.assign(window, { viewer, Hls, innerWidth: 1200, innerHeight: 800 });
+  const window = new Element('window'); Object.assign(window, { viewer, Hls, mpegts: { isSupported: () => false }, innerWidth: 1200, innerHeight: 800 });
   const storage = new Map();
   const context = vm.createContext({ window, document, navigator: {}, URL, URLSearchParams, console: { log() {}, warn() {}, error() {} },
     setTimeout: (callback, delay) => { const id = ++timerId; timers.set(id, { callback, delay }); return id; },
@@ -123,6 +123,22 @@ function harness(overrides = {}) {
 }
 
 function deferred() { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; }
+
+test('IPTV loads each local player only once and ignores late completion after navigation', async () => {
+  const h = harness();
+  delete h.window.Hls;
+  delete h.window.mpegts;
+  const scripts = [];
+  h.document.head = { appendChild: s => scripts.push(s) };
+  const open = () => h.run("renderIptv({channels:[{url:'https://example.org/live.m3u8'}]}, 'live')");
+  const pending = [open(), open()];
+  assert.deepEqual(scripts.map(s => s.src), ['vendor/hls.min.js', 'vendor/mpegts.min.js']);
+  h.run('clearStage()');
+  for (const script of scripts) script.onload();
+  await Promise.all(pending);
+  assert.equal(h.hlsInstances.length, 0);
+  assert.equal(h.run('playerLoads.size'), 0);
+});
 async function flush() { for (let i = 0; i < 8; i++) await Promise.resolve(); }
 const iptv = { channels: [{ name: 'One', url: 'https://stream.example/live.m3u8' }] };
 

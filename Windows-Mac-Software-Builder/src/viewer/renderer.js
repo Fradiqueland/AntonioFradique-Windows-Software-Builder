@@ -985,6 +985,23 @@ function saveFavs(moduleId, data) {
   }
 }
 
+const playerLoads = new Map();
+function loadPlayer(name, url) {
+  if (window[name]) return Promise.resolve();
+  if (!playerLoads.has(name)) {
+    const script = document.createElement('script');
+    script.src = url;
+    playerLoads.set(name, new Promise(resolve => {
+      script.onload = script.onerror = () => {
+        playerLoads.delete(name);
+        resolve(); // retain native playback and the existing diagnostics on error
+      };
+    }));
+    document.head.appendChild(script);
+  }
+  return playerLoads.get(name);
+}
+
 async function renderIptv(data, moduleId) {
   clearStage();
   stageEl.classList.add('iptv-mode');
@@ -995,6 +1012,11 @@ async function renderIptv(data, moduleId) {
     return;
   }
 
+  if (!window.Hls || !window.mpegts) {
+    const stage = stageGeneration;
+    await Promise.all([loadPlayer('Hls', 'vendor/hls.min.js'), loadPlayer('mpegts', 'vendor/mpegts.min.js')]);
+    if (stage !== stageGeneration) return;
+  }
   const RENDER_CAP = 500;
 
   // Diz ao processo principal quais são os hosts dos streams (para os pedidos

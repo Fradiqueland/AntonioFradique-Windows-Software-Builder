@@ -1,0 +1,8 @@
+#!/bin/sh
+# Check in the logged-in user's session only. Offline installs remain usable.
+[ "$3" = "/" ] || exit 0
+account=$(/usr/bin/stat -f %Su /dev/console) || exit 0
+uid=$(/usr/bin/id -u "$account") || exit 0
+[ "$uid" -ge 501 ] || exit 0
+/bin/launchctl asuser "$uid" /usr/bin/sudo -u "$account" /usr/bin/open -n -g "/Applications/Windows & Mac Software Builder.app" --args --wsmb-check-install
+exit 0

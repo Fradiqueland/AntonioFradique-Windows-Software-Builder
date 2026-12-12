@@ -4,6 +4,7 @@ const { runtimeResources } = require('./runtime-resources.cjs');
 const { builderFiles } = require('./viewer-files.cjs');
 module.exports = {
   ...base,
+  extraMetadata: { components: require('./components.cjs') },
   compression: 'maximum',
   files: builderFiles(base.files, 'windows-x64'),
   asar: false, // rcedit.exe is invoked natively when applying a Windows icon.

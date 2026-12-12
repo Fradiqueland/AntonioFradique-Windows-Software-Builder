@@ -5,6 +5,7 @@ const { runtimeResources } = require('./runtime-resources.cjs');
 const { builderFiles } = require('./viewer-files.cjs');
 module.exports = {
   ...base,
+  extraMetadata: { components: require('./components.cjs') },
   compression: 'maximum',
   files: builderFiles(base.files, 'mac-universal'),
   // @electron/universal 2 requires this explicit exception for identical

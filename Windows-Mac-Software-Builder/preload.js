@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('icurator', {
   platform: process.platform,
   fileUrl: absolutePath => pathToFileURL(absolutePath).href,
   loadConfig: () => ipcRenderer.invoke('config:load'),
+  checkUpdates: () => ipcRenderer.invoke('updates:check'),
   projectsList: () => ipcRenderer.invoke('projects:list'),
   projectsExportArchive: (id) => ipcRenderer.invoke('projects:exportArchive', { id }),
   projectsImportArchive: () => ipcRenderer.invoke('projects:importArchive'),

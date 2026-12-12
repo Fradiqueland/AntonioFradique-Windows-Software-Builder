@@ -127,6 +127,21 @@ body {
 .export-progress[data-status="success"] progress { accent-color: #16a34a; }
 .export-progress small { display: block; margin-top: 8px; color: #64748b; }
 
+.update-check {
+  display: block;
+  margin: 8px auto 0;
+  padding: 5px 10px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: #93c5fd;
+  cursor: pointer;
+}
+.update-check:hover { text-decoration: underline; }
+.update-check:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.update-check:disabled { cursor: progress; color: #cbd5e1; }
+.update-check:disabled::after { content: '…'; }
 .version {
   margin-top: 10px;
   font-size: 11px;

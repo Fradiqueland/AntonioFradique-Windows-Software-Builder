@@ -72,6 +72,7 @@ async function publish({ applicationRoot = root, context = checkedContext() } = 
   fs.writeFileSync(path.join(staging, 'SHA256SUMS.txt'), checksums.join('\n') + '\n');
   assets.push({ name: 'SHA256SUMS.txt', size: fs.statSync(path.join(staging, 'SHA256SUMS.txt')).size, sha256: await sha256(path.join(staging, 'SHA256SUMS.txt')) });
   const notes = [
+    '<!-- WSMB-components-v1 ' + JSON.stringify(require('../build-configs/components.cjs')) + ' -->',
     'Windows & Mac Software Builder ' + version + ' — native Windows x64 and universal Mac installers.',
     '',
     'The tutorial opens offline in the Builder and exported Viewer. This release also improves HLS playback, form submission feedback, keyboard file selection and exports with long filenames. The Mac download is a universal PKG for Intel and Apple Silicon.',

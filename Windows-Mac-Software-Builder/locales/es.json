@@ -1,5 +1,6 @@
 {
   "app": {
+    "check_updates": "Buscar actualizaciones",
     "brand_title": "Windows & Mac Software Builder",
     "brand_sub": "Constructor"
   },

@@ -1,0 +1,122 @@
+{
+  "pt": [
+    "Verificar atualizações",
+    "Há atualizações para os componentes do Builder.",
+    "O instalador vai atualizar estes componentes se clicar em «Atualizar agora».",
+    "Atualizar agora",
+    "Mais tarde",
+    "Não há atualizações compatíveis disponíveis.",
+    "Há versões mais recentes a aguardar um instalador testado do Builder.",
+    "Não foi possível concluir a verificação. Tente novamente mais tarde.",
+    "Não foi possível verificar ou abrir o instalador. Tente novamente.",
+    "Guarde o trabalho. O Builder vai descarregar e verificar o instalador. Siga os passos para concluir a atualização."
+  ],
+  "en": [
+    "Check for updates",
+    "Builder component updates are available.",
+    "The installer will update these components if you choose Update now.",
+    "Update now",
+    "Later",
+    "No compatible updates available.",
+    "Newer versions are awaiting a tested Builder installer.",
+    "Could not complete the check. Try again later.",
+    "Unable to verify or launch the installer. Please retry.",
+    "Save your work. Builder will download and verify the installer. Follow the prompts to finish updating."
+  ],
+  "fr": [
+    "Vérifier les mises à jour",
+    "Des mises à jour des composants sont disponibles.",
+    "Le programme mettra ces composants à jour si vous cliquez sur « Mettre à jour ».",
+    "Mettre à jour",
+    "Plus tard",
+    "Aucune mise à jour compatible disponible.",
+    "Les nouvelles versions attendent un programme d’installation testé.",
+    "Vérification incomplète. Réessayez plus tard.",
+    "Impossible de vérifier ou de lancer le programme d’installation. Réessayez.",
+    "Enregistrez votre travail. Builder téléchargera et vérifiera le programme d’installation. Suivez les instructions pour terminer."
+  ],
+  "es": [
+    "Buscar actualizaciones",
+    "Hay actualizaciones de componentes disponibles.",
+    "El instalador actualizará estos componentes si pulsas «Actualizar ahora».",
+    "Actualizar ahora",
+    "Más tarde",
+    "No hay actualizaciones compatibles.",
+    "Hay versiones nuevas pendientes de un instalador probado de Builder.",
+    "No se pudo completar la comprobación. Inténtalo más tarde.",
+    "No se pudo verificar o abrir el instalador. Inténtalo de nuevo.",
+    "Guarda tu trabajo. Builder descargará y verificará el instalador. Sigue las instrucciones para terminar."
+  ],
+  "id": [
+    "Periksa pembaruan",
+    "Pembaruan komponen tersedia.",
+    "Pemasang akan memperbarui komponen ini jika Anda memilih Perbarui sekarang.",
+    "Perbarui sekarang",
+    "Nanti",
+    "Tidak ada pembaruan yang kompatibel.",
+    "Versi baru menunggu pemasang Builder yang sudah diuji.",
+    "Pemeriksaan tidak selesai. Coba lagi nanti.",
+    "Tidak dapat memverifikasi atau membuka pemasang. Coba lagi.",
+    "Simpan pekerjaan Anda. Builder akan mengunduh dan memverifikasi pemasang. Ikuti petunjuk untuk menyelesaikan pembaruan."
+  ],
+  "ru": [
+    "Проверить обновления",
+    "Доступны обновления компонентов.",
+    "Установщик обновит эти компоненты, если нажать «Обновить сейчас».",
+    "Обновить сейчас",
+    "Позже",
+    "Нет совместимых обновлений.",
+    "Новые версии ожидают выхода проверенного установщика Builder.",
+    "Не удалось завершить проверку. Повторите попытку позже.",
+    "Не удалось проверить или запустить установщик. Повторите попытку.",
+    "Сохраните работу. Builder загрузит и проверит установщик. Следуйте инструкциям для завершения обновления."
+  ],
+  "zh": [
+    "检查更新",
+    "有可用的组件更新。",
+    "点击“立即更新”后，安装程序将更新以下组件。",
+    "立即更新",
+    "稍后",
+    "暂无兼容的更新。",
+    "新版本正在等待经过测试的 Builder 安装包。",
+    "无法完成检查，请稍后重试。",
+    "无法验证或打开安装程序，请重试。",
+    "请保存工作。Builder 将下载并验证安装程序。请按提示完成更新。"
+  ],
+  "ar": [
+    "التحقق من التحديثات",
+    "تتوفر تحديثات للمكونات.",
+    "سيحدّث المثبّت هذه المكونات إذا اخترت «التحديث الآن».",
+    "التحديث الآن",
+    "لاحقًا",
+    "لا توجد تحديثات متوافقة.",
+    "تنتظر الإصدارات الجديدة مثبّت Builder الذي اجتاز الاختبارات.",
+    "تعذّر إكمال التحقق. حاول لاحقًا.",
+    "تعذّر التحقق من المثبّت أو فتحه. حاول مجددًا.",
+    "احفظ عملك. سينزّل Builder المثبّت ويتحقق منه. اتبع التعليمات لإكمال التحديث."
+  ],
+  "hi": [
+    "अपडेट देखें",
+    "घटकों के अपडेट उपलब्ध हैं।",
+    "‘अभी अपडेट करें’ चुनने पर इंस्टॉलर ये घटक अपडेट करेगा।",
+    "अभी अपडेट करें",
+    "बाद में",
+    "कोई संगत अपडेट उपलब्ध नहीं है।",
+    "नए संस्करणों के लिए परीक्षण किया हुआ Builder इंस्टॉलर अभी उपलब्ध नहीं है।",
+    "जाँच पूरी नहीं हुई। बाद में फिर प्रयास करें।",
+    "इंस्टॉलर की जाँच या उसे खोलना संभव नहीं हुआ। फिर प्रयास करें।",
+    "अपना काम सहेजें। Builder इंस्टॉलर डाउनलोड करके उसकी जाँच करेगा। अपडेट पूरा करने के लिए निर्देशों का पालन करें।"
+  ],
+  "bn": [
+    "আপডেট খুঁজুন",
+    "উপাদানের আপডেট পাওয়া গেছে।",
+    "‘এখনই আপডেট করুন’ বেছে নিলে ইনস্টলার এই উপাদানগুলি আপডেট করবে।",
+    "এখনই আপডেট করুন",
+    "পরে",
+    "সামঞ্জস্যপূর্ণ আপডেট নেই।",
+    "নতুন সংস্করণগুলির জন্য পরীক্ষিত Builder ইনস্টলার এখনও আসেনি।",
+    "পরীক্ষা শেষ করা যায়নি। পরে চেষ্টা করুন।",
+    "ইনস্টলার যাচাই করা বা খোলা যায়নি। আবার চেষ্টা করুন।",
+    "কাজ সংরক্ষণ করুন। Builder ইনস্টলার ডাউনলোড ও যাচাই করবে। আপডেট শেষ করতে নির্দেশাবলি অনুসরণ করুন।"
+  ]
+}

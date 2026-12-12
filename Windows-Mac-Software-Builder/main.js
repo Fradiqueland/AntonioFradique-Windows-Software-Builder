@@ -825,6 +825,9 @@ function createBuilderWindow() {
   });
   builderWindow.setMenuBarVisibility(false);
   attachContextMenu(builderWindow.webContents);
+  builderWindow.webContents.once('did-finish-load', () => {
+    if (app.isPackaged) checkComponents('startup').catch(() => {});
+  });
   loadBuilderPage(builderWindow);
   builderWindow.on('closed', () => { builderWindow = null; });
 }
@@ -2361,6 +2364,7 @@ async function locateMacProject() {
   return true;
 }
 
+let checkComponents;
 app.whenReady().then(async () => {
   if (!ownsViewerInstance) return;
   if (isViewer) {
@@ -2386,6 +2390,19 @@ app.whenReady().then(async () => {
     }
     createViewerWindow({ standalone: true });
   } else {
+    const installing = process.argv.includes('--wsmb-check-install');
+    const pkg = require('./package.json');
+    const current = { ...(pkg.components || require('./build-configs/components.cjs')), electron: process.versions.electron };
+    if (process.platform === 'darwin') delete current.rcedit;
+    checkComponents = require('./src/builder/update-dialog').createChecker({
+      app, shell, dialog, getWindow: () => builderWindow, current, version: pkg.version,
+      language: () => installing ? app.getLocale() : readConfig().language || 'pt'
+    });
+    if (installing) {
+      try { await checkComponents('install'); } finally { app.quit(); }
+      return;
+    }
+    handleTrustedIpc('updates:check', () => checkComponents('manual'));
     initProjects();
     readConfig();
     createBuilderWindow();

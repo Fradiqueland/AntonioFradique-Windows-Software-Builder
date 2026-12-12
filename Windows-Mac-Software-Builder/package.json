@@ -1,6 +1,6 @@
 {
   "name": "launchbox-pro",
-  "version": "2.6.11",
+  "version": "2.6.12",
   "description": "Windows & Mac Software Builder — construtor e exportação de aplicações Windows e macOS",
   "main": "main.js",
   "author": "AntonioFradique.net",
@@ -29,6 +29,7 @@
     "build:launcher:win": "node scripts/build-windows-launcher.cjs"
   },
   "build": {
+    "electronLanguages": ["en", "pt", "es", "fr", "hi", "ar", "zh", "bn", "ru", "id"],
     "appId": "com.launchbox.builder",
     "productName": "Windows & Mac Software Builder",
     "directories": {
@@ -73,6 +74,7 @@
       "icon": "src/builder/icon.ico"
     },
     "nsis": {
+      "include": "build-configs/dependency-check.nsh",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "shortcutName": "Windows & Mac Software Builder",
@@ -103,6 +105,7 @@
       "sign": false
     },
     "pkg": {
+      "scripts": "../build-configs/pkg-scripts",
       "artifactName": "Windows-Mac-Software-Builder-${version}-mac-universal.${ext}",
       "installLocation": "/Applications",
       "isRelocatable": false,
@@ -122,12 +125,14 @@
   "devDependencies": {
     "@electron/asar": "^3.2.10",
     "@electron/osx-sign": "^1.3.3",
-    "electron": "44.11.5",
+    "electron": "45.7.0",
     "electron-builder": "26.18.1",
-    "hls.js": "1.7.4",
+    "hls.js": "1.7.5",
     "mpegts.js": "1.8.2"
   },
   "overrides": {
-    "minimatch@>=7 <11": "11.0.9"
+    "minimatch@>=7 <11": "11.0.12",
+    "cross-spawn@7": "7.1.2",
+    "tar@7": "8.1.7"
   }
 }

@@ -279,6 +279,13 @@ document.querySelectorAll('form.autosave').forEach((form) => {
 /* -------- Language dropdown + corner links -------- */
 document.addEventListener('DOMContentLoaded', () => {
   const verEl = document.querySelector('.sidebar-footer .version');
+  const updates = document.getElementById('check-updates');
+  if (updates && window.icurator?.checkUpdates) updates.addEventListener('click', async () => {
+    updates.disabled = true;
+    updates.setAttribute('aria-busy', 'true');
+    try { await window.icurator.checkUpdates(); }
+    finally { updates.disabled = false; updates.removeAttribute('aria-busy'); }
+  });
   if (verEl && window.icurator && window.icurator.version) verEl.textContent = 'v' + window.icurator.version;
 
   const sel = document.getElementById('lang-select');

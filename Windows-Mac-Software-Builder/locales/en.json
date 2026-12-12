@@ -1,5 +1,6 @@
 {
   "app": {
+    "check_updates": "Check for updates",
     "brand_title": "Windows & Mac Software Builder",
     "brand_sub": "Builder"
   },
