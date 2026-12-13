@@ -8,17 +8,44 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/v2.6.12/Windows-Mac-Software-Builder-2.6.12-windows-x64-setup.exe"><img src="docs/images/windows.svg" width="212" alt="Download for Windows x64, EXE installer, 540 MB"></a>
-  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/v2.6.12/Windows-Mac-Software-Builder-2.6.12-mac-universal.pkg"><img src="docs/images/macos.svg" width="212" alt="Download for Mac, Intel and Apple silicon, universal PKG, 655 MB"></a>
-  <a href="Windows-Mac-Software-Builder/docs/Windows-Mac-Software-Builder-User-Manual-10-Languages.pdf"><img src="docs/images/manual.svg" width="212" alt="Open the PDF manual in 10 languages"></a>
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/downloads/Windows-x64.zip"><img src="docs/images/windows.svg" width="212" alt="Windows x64 ZIP containing the EXE installer"></a>
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/downloads/Mac-Universal.zip"><img src="docs/images/macos.svg" width="212" alt="Universal Mac ZIP containing the PKG installer for Intel and Apple silicon"></a>
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/downloads/Tutorial.zip"><img src="docs/images/manual.svg" width="212" alt="Tutorial ZIP containing the PDF in 10 languages"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/tag/v2.6.12"><strong>v2.6.12 · Pre-release</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/v2.6.12/SHA256SUMS.txt">SHA-256 checksums</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/tag/downloads"><strong>Current version</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/downloads/SHA256SUMS.txt">ZIP checksums</a> &nbsp; · &nbsp;
   <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases">All releases</a> &nbsp; · &nbsp;
   <a href="#development">Development</a>
 </p>
+
+**Extract the ZIP first.** Run the EXE on Windows or open the PKG on Mac. The tutorial ZIP contains a PDF. These links follow the latest verified build, including pre-releases.
+
+<details>
+<summary><strong>Copy permanent download links</strong></summary>
+
+Use these addresses for bookmarks and redirects. The filenames stay the same when a new version is published.
+
+**Windows x64**
+
+```text
+https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/downloads/Windows-x64.zip
+```
+
+**macOS · Apple silicon and Intel**
+
+```text
+https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/downloads/Mac-Universal.zip
+```
+
+**PDF tutorial · 10 languages**
+
+```text
+https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/downloads/Tutorial.zip
+```
+
+</details>
 
 ## Build your first app
 
@@ -88,7 +115,7 @@ npm test
 npm start
 ```
 
-For native builds, see the [developer guide](Windows-Mac-Software-Builder/README.md), the [installer workflow](.github/workflows/build-v2-installers.yml) and the [v2.6.12 build results](https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/actions/runs/48999687726).
+For native builds, see the [developer guide](Windows-Mac-Software-Builder/README.md), the [installer workflow](.github/workflows/build-v2-installers.yml) and the [download workflow](.github/workflows/downloads.yml).
 
 ---
 

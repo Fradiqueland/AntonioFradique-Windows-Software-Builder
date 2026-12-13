@@ -1,6 +1,6 @@
 # Windows & Mac Software Builder
 
-[Download the Builder](../README.md) · [User manual](docs/Windows-Mac-Software-Builder-User-Manual-10-Languages.pdf) · [v2.6.12 pre-release](https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/tag/v2.6.12)
+[Download the Builder](../README.md) · [User manual](docs/Windows-Mac-Software-Builder-User-Manual-10-Languages.pdf) · [Current ZIP downloads](https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/tag/downloads)
 
 The **Builder** is the Electron editor. The **Viewer** is the application your audience runs. Each Builder installer includes both Viewer templates, so you can target either platform from the same project.
 
