@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="66" viewBox="0 0 224 66" role="img" aria-label="macOS Universal PKG · 655 MB">
+  <rect x="2" y="2" width="220" height="62" rx="11" fill="#0c3869"/>
+  <g transform="translate(14 19)" stroke="white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 1v18m-7-7 7 7 7-7M4 20v6h24v-6"/></g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#fff">
+    <text x="58" y="29" font-size="17" font-weight="bold">macOS</text>
+    <text x="58" y="48" font-size="13">Universal PKG · 655 MB</text>
+  </g>
+</svg>

@@ -1,77 +1,85 @@
-# Windows & Mac Software Builder — v2.6
+<p align="center">
+  <img src="docs/images/windows-mac-builder.jpg" width="100%" alt="Windows &amp; Mac Software Builder v2">
+</p>
 
-Crie aplicações de conteúdos para **Windows e Mac**: cursos, bibliotecas, apresentações, páginas HTML/PHP, documentos e multimédia. Organize os módulos, personalize o aspeto e escolha a plataforma ao exportar.
+<p align="center">
+  <strong>Turn a course, a media library or a collection of web pages into a desktop app.</strong><br>
+  Build it once, then export it for Windows and macOS. Your audience can open the app without installing the Builder.
+</p>
 
-O **Builder** é o programa de edição instalado no seu computador. As **aplicações exportadas** são os produtos que cria e distribui; os destinatários não precisam de instalar o Builder.
+<p align="center">
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/v2.6.12/Windows-Mac-Software-Builder-2.6.12-windows-x64-setup.exe"><img src="docs/images/windows.svg" width="212" alt="Download for Windows x64, EXE installer, 540 MB"></a>
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/v2.6.12/Windows-Mac-Software-Builder-2.6.12-mac-universal.pkg"><img src="docs/images/macos.svg" width="212" alt="Download for Mac, Intel and Apple silicon, universal PKG, 655 MB"></a>
+  <a href="Windows-Mac-Software-Builder/docs/Windows-Mac-Software-Builder-User-Manual-10-Languages.pdf"><img src="docs/images/manual.svg" width="212" alt="Open the PDF manual in 10 languages"></a>
+</p>
 
-## Revisão 2.6.11
+<p align="center">
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/tag/v2.6.12"><strong>v2.6.12 · Pre-release</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/download/v2.6.12/SHA256SUMS.txt">SHA-256 checksums</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases">All releases</a> &nbsp; · &nbsp;
+  <a href="#development">Development</a>
+</p>
 
-O tutorial em PDF abre sem internet no Builder e no Viewer. Esta revisão melhora a reprodução HLS, a recuperação de formulários após um erro, a seleção de ficheiros pelo teclado e a exportação com nomes compridos.
+## Build your first app
 
-## Projetos editáveis
+Imagine a photography course with a video lesson, a gallery, a printable checklist and a set of practice files. Each item becomes a button in your app’s menu.
 
-Em **Projetos**, use **Exportar projeto** para guardar uma cópia editável `.wsmb` e **Importar projeto** para abrir uma cópia independente. As alterações de aparência são gravadas antes de mudar de projeto, pré-visualizar ou criar a aplicação. A atualização reforça a gravação dos banners e a recuperação do editor. Consulte [os detalhes da v2.6](Windows-Mac-Software-Builder/V2.6.md).
+![The English editor showing the Field Photography course, its five menu items and the welcome page open for editing](docs/images/course-editor.png)
 
-Mantém o empacotamento sem perdas e remoção de ferramentas usadas apenas pelo editor dos modelos de visualização. Os projetos exportados incluem FFmpeg apenas quando têm IPTV e PHP apenas quando o site importado necessita dele. Os ficheiros de imagem, áudio e vídeo do utilizador não são recomprimidos.
+1. **Create a project.** In **Projects**, enter a name and select **Create project**.
+2. **Add your lessons.** In **Content / Menus**, select **+ Add New Module**, choose a type and give it a button title. Select **Save Module** and use the arrows to arrange the menu.
+3. **Make it yours.** In **Appearance**, choose a title, colours, a logo and an icon. Use **Preview Product** to check the layout and open each lesson.
+4. **Export the app.** In **Publish**, review the project summary, choose a platform and select **Export application**. Repeat for the second platform.
 
-**Android / APK — Experimental:** existe um painel informativo, mas a importação e execução continuam indisponíveis. Não há um motor Android incorporado e validado nesta versão. A opção não descarrega nem abre emuladores externos e não permite exportar um produto APK que não funcione no computador do destinatário. iOS/IPA não é suportado.
+> [!TIP]
+> Keep an editable backup with **Projects → Export project**. You can open the `.wsmb` file on another computer with **Import project**. Keep it private because it can contain passwords, links and original files.
 
-Leia [as alterações e os limites da v2.5](Windows-Mac-Software-Builder/V2.5.md) e [o estado do Android/APK](Windows-Mac-Software-Builder/ANDROID-APK.md).
+## Choose a delivery format
 
-## Descarregar e instalar o Builder
+Both Builder installers include the Windows and Mac export templates. Choose the installer above for **your computer**, then use this table to choose what to send **your audience**.
 
-Os instaladores já publicados estão em [Releases](https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases). Abra **Assets** na versão pretendida.
-
-| Computador | Ficheiro a descarregar desde a v2.6.10 |
-| --- | --- |
-| Windows x64 | Setup com o sufixo `-windows-x64-setup.exe` |
-| Mac Intel ou Apple Silicon | Instalador com o sufixo `-mac-universal.pkg` |
-
-O ficheiro `SHA256SUMS.txt` da mesma versão permite verificar os instaladores. Para aplicar uma atualização do Viewer a um produto já distribuído, volte a exportar o projeto com o Builder atualizado.
-
-## O que pode criar
-
-- Projetos com módulos de texto/HTML, ficheiros `.html`, `.htm` e `.php`, PDF, imagens, vídeo, áudio e downloads.
-- [Software portable](Windows-Mac-Software-Builder/PORTABLE.md): importa a pasta, identifica executáveis e abre a versão Windows ou Mac; Wine externo opcional no Mac.
-- Módulos YouTube, sites incorporados, links externos, artigos, embeds e IPTV.
-- Produtos com título, logótipo, cores, banners, redes sociais e formulários de captura de contactos.
-- Aplicações Windows e Mac com os conteúdos e recursos do projeto incluídos.
-
-PHP continua opcional: páginas PHP precisam de um runtime compatível incluído no Builder e no modelo de exportação. HTML funciona sem PHP. A v2.5 inclui FFmpeg no Builder e apenas nos projetos exportados com IPTV, para converter canais que o leitor direto não consegue descodificar. Os binários compilados ficam nos pacotes, fora do código Git.
-
-## Exportar os seus produtos
-
-Em **Publicar → Exportar**, selecione **Windows** ou **Mac**. Cada instalador do Builder inclui os modelos dos dois sistemas.
-
-| Sistema onde utiliza o Builder | Exportar para Windows | Exportar para Mac |
+| Your audience | Build on | What to send |
 | --- | --- | --- |
-| Windows x64 | Pasta portable ZIP (abertura rápida) ou EXE único | ZIP com aplicação `.app` universal e pasta `.data` |
-| Mac Intel / Apple Silicon | ZIP portátil com EXE e dependências | ZIP com aplicação `.app` universal e pasta `.data` |
+| Windows x64 | Windows | **Single EXE** · The first launch prepares the app. Later launches reuse the prepared files. |
+| Windows x64 | Windows or Mac | **Portable ZIP** · Extract the entire folder and keep the EXE with its supporting files. |
+| Mac with Apple silicon or Intel | Windows or Mac | **Universal ZIP** · Extract the archive and keep the `.app` and `.data` folder together. |
 
-Estes produtos são diferentes dos instaladores do Builder. Extraia o ZIP completo antes de abrir um produto. No Mac, mantenha a `.app` e a pasta `.data` juntas; no Windows portátil, mantenha o EXE e as suas dependências juntos. Para distribuir nas duas plataformas, exporte o projeto duas vezes.
+Test the exported app on its target system. To deliver a newer Viewer or revised content, export the project again and share the new build.
 
-O ícone personalizado aplica-se ao EXE auto-extraível gerado no Windows. Os ZIPs conservam o ícone do visualizador. Programas incluídos num módulo de execução têm de ser compatíveis com o destino; programas Windows não se tornam aplicações Mac por serem importados.
+## What can you include?
 
-## Como funcionam os links
+| Project | Modules to try |
+| --- | --- |
+| Training course | Video, audio, PDF handouts, articles and downloadable exercises |
+| Portfolio | Image galleries, HTML pages, embedded websites and social links |
+| Reference library | Local HTML folders, notes, PDFs and downloadable ZIP or RAR archives |
+| Media hub | YouTube videos, IPTV streams and links that open in the browser |
+| Software toolkit | Portable programs with separate launch files for Windows and Mac |
 
-Os links externos HTTP/HTTPS de páginas HTML/PHP importadas abrem no browser predefinido após clique ou ativação por teclado. Os links do HTML principal, dos artigos, dos banners e dos módulos de link externo também podem encaminhar o utilizador para o browser.
+Local content can work offline. Streaming, remote websites and online forms need a connection.
 
-Esta regra não é universal: a navegação entre páginas da mesma origem local mantém-se no módulo importado; sites incorporados, PDF, YouTube e streams continuam a ser apresentados dentro da aplicação. Popups automáticos de páginas importadas não são encaminhados para o sistema.
+<details>
+<summary><strong>Compatibility and privacy</strong></summary>
 
-## Documentação e desenvolvimento
+- Imported HTML pages can include scripts, stylesheets and other files from the same folder. Keep only the files you intend to distribute there. PHP pages require a compatible runtime.
+- The Viewer keeps local navigation inside the app. External web links in imported pages open in the default browser when clicked. Each imported site starts a fresh session when reopened.
+- A bundled program must run on the target operating system. Android APK import and execution are unavailable. The Builder does not export iOS apps.
+- Recipients can extract bundled content, even from password-protected modules. Keep credentials and private material out of distributed apps.
+- If you enable lead capture, check that your mailing provider actually receives the subscription.
 
-- [Guia de compilação, instalação e exportação](Windows-Mac-Software-Builder/BUILD-V2.md)
-- [Importar e executar software portable](Windows-Mac-Software-Builder/PORTABLE.md)
-- [IPTV: correção v2.1.1 e diagnóstico](Windows-Mac-Software-Builder/IPTV.md)
-- [Importar HTML/PHP e conhecer os limites](Windows-Mac-Software-Builder/IMPORTAR-HTML-PHP.md)
-- [Revisão de bugs e correções v2.1](Windows-Mac-Software-Builder/AUDITORIA-V2.1.md)
-- [Auditoria do produto e atualizações v2](Windows-Mac-Software-Builder/AUDITORIA-2026-10-04.md)
-- [Arquitetura e notas de manutenção](Windows-Mac-Software-Builder/NOTAS.md)
-- [README da aplicação](Windows-Mac-Software-Builder/README.md)
+</details>
 
-A versão do Electron utilizada na compilação está fixada no ficheiro de dependências da aplicação.
+## Help and languages
 
-Requisitos de desenvolvimento: **Node.js 22**, Git e Windows x64 ou macOS.
+The [42-page PDF manual](Windows-Mac-Software-Builder/docs/Windows-Mac-Software-Builder-User-Manual-10-Languages.pdf) has a clickable language index. You can also open it offline from the sidebar in the Builder or the exported Viewer.
+
+**English** · Português · Español · Français · हिन्दी · العربية · 中文 · বাংলা · Русский · Bahasa Indonesia
+
+[Report an issue](https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/issues/new) with your operating system, Builder version, export format and steps to reproduce the problem. Remove private details from screenshots.
+
+## Development
+
+Use Git, Node.js 22 and Windows x64 or macOS. From the repository root, run the following commands to start the editor from source.
 
 ```bash
 cd Windows-Mac-Software-Builder
@@ -80,11 +88,8 @@ npm test
 npm start
 ```
 
-O workflow **Build Windows and Mac installers** compila os modelos e instaladores em máquinas nativas. Para builds locais, reúna os modelos Windows e Mac da mesma versão antes de compilar o Builder, conforme o guia.
+For native builds, see the [developer guide](Windows-Mac-Software-Builder/README.md), the [installer workflow](.github/workflows/build-v2-installers.yml) and the [v2.6.12 build results](https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/actions/runs/48999687726).
 
-## Limites atuais
+---
 
-A versão 2.5 não exporta para iOS. Os conteúdos distribuídos são extraíveis; as palavras-passe dos módulos e a ofuscação IPTV não são proteção contra extração. A captura de contactos não confirma, por si só, a inscrição no fornecedor. Páginas importadas não mantêm cookies, `localStorage` ou IndexedDB entre aberturas do módulo.
-
-Ao atualizar o Builder, volte a exportar os projetos: os produtos anteriormente distribuídos não se atualizam automaticamente. Teste os instaladores e os produtos em computadores dos sistemas de destino antes de os distribuir.
-
+<p align="center">Created by <strong>Antonio Fradique</strong> &nbsp; · &nbsp; <a href="https://AntonioFradique.net">More products</a></p>

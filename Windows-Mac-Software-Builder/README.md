@@ -1,74 +1,58 @@
-# Windows & Mac Software Builder — revisão 2.6.11
+# Windows & Mac Software Builder
 
-Editor Electron para criar aplicações de conteúdos em Windows e macOS. O Builder permite gerir projetos, personalizar a apresentação e exportar produtos independentes para os dois sistemas.
+[Download the Builder](../README.md) · [User manual](docs/Windows-Mac-Software-Builder-User-Manual-10-Languages.pdf) · [v2.6.12 pre-release](https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases/tag/v2.6.12)
 
-O menu lateral abre o tutorial PDF sem internet. Esta revisão atualiza o leitor HLS, preserva os dados de formulários após falhas de envio e corrige a exportação com nomes compridos.
+The **Builder** is the Electron editor. The **Viewer** is the application your audience runs. Each Builder installer includes both Viewer templates, so you can target either platform from the same project.
 
-Consulte [as correções da v2.6.9](V2.6.9.md), [o arranque rápido da v2.6.8](V2.6.8.md) e [o formato de projetos da v2.6](V2.6.md). **A importação e execução APK ainda não estão disponíveis**; o cartão experimental apresenta o estado e os requisitos.
+## Run the editor locally
 
-## Builder e produtos exportados
-
-| Elemento | Windows | Mac |
-| --- | --- | --- |
-| Instalação do Builder | Setup `.exe` para Windows x64 | `.pkg` universal para Intel e Apple Silicon (macOS 13+) |
-| Produto exportado no Builder Windows | EXE único com preparação inicial ou ZIP portátil | ZIP com `.app` universal e pasta `.data` |
-| Produto exportado no Builder Mac | ZIP portátil com EXE e dependências | ZIP com `.app` universal e pasta `.data` |
-
-Os dois instaladores incluem os dois modelos de exportação. O destinatário de um produto não precisa de instalar o Builder. Num ZIP Windows, deve extrair e manter todos os ficheiros; num ZIP Mac, deve manter a aplicação e a pasta `.data` juntas.
-
-O ícone escolhido em Aparência aplica-se ao EXE único, ao executável com o nome do software dentro do ZIP Windows e à janela e barra de tarefas da aplicação. No Mac, aplica-se ao Dock durante a execução; o ícone Finder da aplicação assinada mantém-se. O novo módulo **Software portable** permite incluir a pasta completa e selecionar entradas Windows e Mac. Pode autorizar Wine externo para tentar programas Windows no Mac. A exportação Mac rejeita programas Windows do módulo antigo **Lançar ficheiro**; esses ficheiros podem continuar a ser disponibilizados em módulos de Downloads.
-
-Os instaladores publicados estão em [Releases](https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/releases). Em **Assets**, escolha o instalador e o ficheiro `SHA256SUMS.txt` da mesma versão.
-
-## Transferir projetos editáveis
-
-Em **Projetos → Exportar projeto**, guarde o arquivo `.wsmb` com definições, módulos e recursos. Use **Importar projeto** para criar uma cópia independente sem substituir projetos existentes. Guarde primeiro os módulos em edição. Consulte [o formato e as correções da v2.6](V2.6.md).
-
-## Criar um produto
-
-1. Crie ou abra um projeto em **Projetos**.
-2. Adicione módulos em **Conteúdo**: texto/HTML, ficheiros HTML/PHP, PDF, vídeo, áudio, galeria, downloads, artigos, YouTube, sites, links, IPTV ou software portable.
-3. Defina título, cores e logótipo em **Aparência**; configure os extras de que precisa.
-4. Utilize a pré-visualização para verificar o conteúdo.
-5. Em **Publicar → Exportar**, escolha **Windows** ou **Mac**, confirme o formato apresentado e exporte.
-6. Teste o produto no sistema de destino. Exporte uma vez por plataforma para entregar as duas versões.
-
-A importação HTML/PHP pode copiar a pasta da página inicial com CSS, JavaScript, imagens e subpastas. Guarde nessa pasta apenas os recursos que pretende distribuir. Para atualizar a cópia importada, volte a selecionar o ficheiro principal.
-
-FFmpeg é compilado a partir de fontes fixadas, incluído no Builder e apenas nos produtos exportados com IPTV. Quando a reprodução direta IPTV falha, o leitor tenta converter o canal para H.264/AAC compatível. A conversão usa o processador e limita o vídeo a 720p/30 fps. Consulte [IPTV.md](IPTV.md).
-
-PHP continua opcional. HTML funciona sem PHP. Projetos PHP exigem um runtime incluído para a plataforma do Builder e para cada destino utilizado; consulte os guias abaixo.
-
-## Navegação e links
-
-Links HTTP/HTTPS externos de páginas HTML/PHP importadas abrem no browser predefinido após clique ou ativação por teclado. Links do HTML principal, artigos, banners e módulos de link externo são encaminhados para o browser quando aplicável.
-
-A navegação interna entre páginas da mesma origem local continua no módulo importado. Sites incorporados, PDF, YouTube e streams continuam dentro da aplicação. Isto não significa que todos os links de todos os módulos sejam externos; popups automáticos de páginas importadas não abrem o browser.
-
-## Documentação
-
-- [Compilação, instalação e exportação](BUILD-V2.md)
-- [Software portable: importação, execução e limites de compatibilidade](PORTABLE.md)
-- [IPTV: reprodução, conversão e diagnóstico](IPTV.md)
-- [Importação HTML/PHP e persistência](IMPORTAR-HTML-PHP.md)
-- [Runtime PHP opcional](vendor/php/README.md)
-- [Revisão de bugs e correções v2.1](AUDITORIA-V2.1.md)
-- [Auditoria e limitações conhecidas](AUDITORIA-2026-10-04.md)
-- [Arquitetura e notas de manutenção](NOTAS.md)
-
-A captura de contactos não garante confirmação da inscrição no fornecedor. As palavras-passe dos módulos e a ofuscação IPTV não impedem a extração dos conteúdos. As páginas importadas usam uma sessão nova em cada abertura e não conservam cookies, `localStorage` ou IndexedDB. Não há exportação iOS nem atualização automática dos produtos distribuídos.
-
-## Desenvolvimento e compilação
-
-Use Node.js 22, Git e Windows x64 ou macOS. A partir da raiz do repositório:
+Use Node.js 22, Git and Windows x64 or macOS. Run these commands in the directory that contains this file.
 
 ```bash
-cd Windows-Mac-Software-Builder
 npm ci
 npm test
 npm start
 ```
 
-O workflow **Build Windows and Mac installers**, na pasta `.github/workflows/` da raiz, compila os dois modelos Viewer e os dois instaladores Builder em máquinas nativas. Para builds locais, reúna os modelos Windows e Mac da **mesma versão do código** antes de criar qualquer instalador, conforme [BUILD-V2.md](BUILD-V2.md).
+The repository root contains a separate workspace. Use the package and lockfile in `Windows-Mac-Software-Builder` for the desktop application. Starting the editor from source does not build the native runtimes or export templates.
 
-Depois de alterar o Viewer ou atualizar o Builder, reconstrua os modelos e volte a exportar os projetos. Os produtos já distribuídos conservam a versão que foi incluída na sua exportação.
+## Find your way around
+
+| Path | Purpose |
+| --- | --- |
+| [main.js](main.js) | Electron main process, project storage and application windows |
+| [src/builder](src/builder/) | Project editor, module forms, branding and publishing |
+| [src/viewer](src/viewer/) | Navigation and content playback in the exported app |
+| [locales](locales/) | Interface translations for the ten supported languages |
+| [docs](docs/) | PDF manual and its source files |
+| [tests](tests/) | Automated tests |
+| [scripts](scripts/) and [build-configs](build-configs/) | Packaging, native checks and release verification |
+
+## Build and verify installers
+
+The [native build workflow](../.github/workflows/build-v2-installers.yml) builds Viewer templates on Windows and macOS. Use templates from the same source revision when assembling each Builder installer. The workflow tests startup, exports and IPTV playback before publication. Review the [build guide in Portuguese](BUILD-V2.md) for local prerequisites.
+
+| Output | Behaviour |
+| --- | --- |
+| Windows single EXE | Available when building on Windows. The native launcher prepares the Viewer on first use and reuses it on subsequent starts. |
+| Windows portable ZIP | Available on either host. The main executable uses the project name and selected icon. Extract all files before launching it. |
+| Mac universal ZIP | Available on either host. Keep the application and its sibling `.data` folder together. The selected icon appears in the Dock while the app runs. The Finder icon stays unchanged. |
+
+For a release check, install the Builder, import a test project, open **Preview Product**, export each supported format and open the results on the target systems. Keep a private `.wsmb` backup. Existing exports need to be rebuilt to receive Viewer changes.
+
+## Content and runtime behaviour
+
+- **HTML and PHP** · Importing a page can copy its entire directory. Review the contents before distribution. Reselect the entry page to refresh the imported copy. Local navigation stays in the module, and external HTTP or HTTPS links open in the system browser after user interaction. Imported pages start a fresh session each time.
+- **Video** · IPTV playback can fall back to FFmpeg when direct playback fails. The conversion uses the CPU and caps output at 720p and 30 frames per second. Ordinary media files are copied without recompression.
+- **Portable software** · Provide compatible launch files for each target. A Windows executable still needs a compatible environment on Mac. Android APK execution and iOS export are unavailable.
+- **Privacy** · Module passwords and IPTV obfuscation cannot prevent file extraction. Confirm lead form submissions with the provider before distributing an app.
+
+## Technical references
+
+The following project notes are in Portuguese.
+
+- [Build, installation and export](BUILD-V2.md) · [Packaging](PACKAGING-V2.5.md) · [Architecture](NOTAS.md)
+- [HTML and PHP imports](IMPORTAR-HTML-PHP.md) · [Optional PHP runtime](vendor/php/README.md) · [IPTV](IPTV.md)
+- [Portable programs](PORTABLE.md) · [Android limitations](ANDROID-APK.md)
+- [Project backups](V2.6.md) · [Windows startup](V2.6.8.md) · [Icons and recovery](V2.6.9.md) · [Manual and Mac installer](V2.6.10.md)
+- [Earlier fixes](AUDITORIA-V2.1.md) · [Product audit](AUDITORIA-2026-10-04.md) · [v2.5 notes](V2.5.md)
