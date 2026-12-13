@@ -1,0 +1,47 @@
+name: Refresh direct ZIP downloads
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build Windows and Mac installers"]
+    types: [completed]
+  release:
+    types: [published, released]
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/downloads.yml
+      - .github/scripts/downloads.py
+      - .github/scripts/test_downloads.py
+      - Windows-Mac-Software-Builder/docs/Windows-Mac-Software-Builder-User-Manual-10-Languages.pdf
+
+permissions:
+  contents: write
+
+concurrency:
+  group: builder-direct-downloads
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'Fradiqueland/AntonioFradique-Windows-Software-Builder' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)) &&
+      (github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')) &&
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # Always run trusted publishing code from main, never PR code or binaries.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check packaging and rollback
+        run: python3 .github/scripts/test_downloads.py
+      - name: Verify the native proofs, package and publish the three fixed links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/downloads.py
