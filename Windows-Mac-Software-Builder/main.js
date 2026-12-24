@@ -2414,7 +2414,7 @@ app.whenReady().then(async () => {
     createViewerWindow({ standalone: true });
   } else {
     const pkg = require('./package.json');
-    const { cleanupUpdates, consumeMacRestart } = require('./src/builder/update-launcher');
+    const { cleanupUpdates, consumeMacRestart, launchInstaller } = require('./src/builder/update-launcher');
     if (app.isPackaged) await cleanupUpdates(app, pkg.version);
     if (installCheck && process.platform === 'darwin' && await consumeMacRestart(app, pkg.version)) editorRequested = true;
     const current = { ...(pkg.components || require('./build-configs/components.cjs')), electron: process.versions.electron };
@@ -2423,6 +2423,8 @@ app.whenReady().then(async () => {
       app, shell, dialog, getWindow: () => builderWindow, current, version: pkg.version,
       language: () => !readyToOpen ? app.getLocale() : readConfig().language || 'pt',
       canInstall: () => app.isPackaged && !exportBusy,
+      // Read this at handoff. The user can open the editor during setup.
+      launch: (file, options) => launchInstaller(file, { ...options, reopen: editorRequested }),
       installationNotice: options => require('./src/builder/install-notice')(BrowserWindow, options)
     });
     if (installCheck) {

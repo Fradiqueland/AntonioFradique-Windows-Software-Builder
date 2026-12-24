@@ -34,7 +34,7 @@ function identity(stat) {
 
 // 'file' is provided by updates.install only after it verifies the complete
 // payload. Never accept a command, installer path or arguments via the renderer.
-async function launchInstaller(file, { app, shell, version, platform = process.platform, spawnProcess = spawn }) {
+async function launchInstaller(file, { app, shell, version, reopen = true, platform = process.platform, spawnProcess = spawn }) {
   const folder = path.dirname(file);
   const key = path.basename(folder);
   if (!app.isPackaged || !['win32', 'darwin'].includes(platform) || !versionPattern.test(version) ||
@@ -51,7 +51,7 @@ async function launchInstaller(file, { app, shell, version, platform = process.p
   try {
     if (platform === 'darwin') {
       await fs.rm(marker, { force: true });
-      await fs.writeFile(marker, '', { flag: 'wx', mode: 0o600 });
+      if (reopen) await fs.writeFile(marker, '', { flag: 'wx', mode: 0o600 });
       // The system package installer handles user approval and authentication.
       if (await shell.openPath(file)) throw Error('Could not open the macOS installer');
       return;
@@ -60,7 +60,9 @@ async function launchInstaller(file, { app, shell, version, platform = process.p
     // The assisted NSIS template reuses the registered directory and install
     // scope, requests UAC if required, and relaunches only after installation.
     await new Promise((resolve, reject) => {
-      const child = spawnProcess(file, ['/S', '--updated', '--force-run'], {
+      const args = ['/S', '--updated'];
+      if (reopen) args.push('--force-run');
+      const child = spawnProcess(file, args, {
         cwd: folder, detached: true, shell: false, stdio: 'ignore', windowsHide: true
       });
       child.once('error', reject);

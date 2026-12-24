@@ -48,6 +48,16 @@ test('NSIS update uses the existing installation and detaches only on successful
   assert.deepEqual(await fs.readdir(user), []);
 });
 
+test('A setup-only component update respects the choice to leave the editor closed', async t => {
+  const win = await fixture(t);
+  await launchInstaller(win.file, { ...win.options, reopen: false });
+  assert.deepEqual(win.launches[0].args, ['/S', '--updated']);
+  const mac = await fixture(t, 'darwin');
+  await launchInstaller(mac.file, { ...mac.options, reopen: false });
+  assert.deepEqual(mac.launches, [mac.file]);
+  assert.equal(await consumeMacRestart(mac.app, version), false);
+});
+
 test('Wrong package, version, path or unpackaged process cannot start an installer', async t => {
   const { file, user, options, launches } = await fixture(t);
   for (const override of [{ platform: 'linux' }, { platform: 'darwin' }, { version: '2.6.12' },
