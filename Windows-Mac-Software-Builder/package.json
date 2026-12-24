@@ -1,6 +1,6 @@
 {
   "name": "launchbox-pro",
-  "version": "2.6.12",
+  "version": "2.6.13",
   "description": "Windows & Mac Software Builder — construtor e exportação de aplicações Windows e macOS",
   "main": "main.js",
   "author": "AntonioFradique.net",
@@ -125,7 +125,7 @@
   "devDependencies": {
     "@electron/asar": "^3.2.10",
     "@electron/osx-sign": "^1.3.3",
-    "electron": "45.7.0",
+    "electron": "45.8.2",
     "electron-builder": "26.18.1",
     "hls.js": "1.7.5",
     "mpegts.js": "1.8.2"

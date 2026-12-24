@@ -184,6 +184,16 @@ async function main() {
     report.editor=state;
     report.checks.push('installed Builder renders its real editor, preload and strict privileged IPC load the current version and projects');
     report.checks.push('installed Builder displays the bundled author photograph and products link');
+    const updater=await client.evaluate(`(async()=>{
+      const api=window.icurator;
+      const state=await api.getUpdateState();
+      const controls=['check-updates','update-banner','update-progress','update-install','update-dismiss'];
+      return controls.every(id=>document.getElementById(id)) &&
+        ['getUpdateState','checkUpdates','onUpdateState','installUpdate','cancelUpdate'].every(k=>typeof api[k]==='function') &&
+        typeof state.status==='string' && !('installer' in state) && !('proof' in state);
+    })()`);
+    assert.ok(updater,'The installed editor must expose the update banner and safe update IPC');
+    report.checks.push('installed update controls and main-process state bridge verified');
     progress('verify installed editor navigation');
     for(const [tab,panel] of [['projetos','projetos'],['aparencia','brand'],['publicar','export'],['content','content']]) {
       await client.evaluate(`document.querySelector('.tab[data-tab="${tab}"]').click()`);

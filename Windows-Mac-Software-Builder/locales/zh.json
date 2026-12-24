@@ -4,6 +4,23 @@
     "brand_title": "Windows & Mac Software Builder",
     "brand_sub": "构建器"
   },
+  "updates": {
+    "checking": "正在检查更新…",
+    "available": "Builder {version} 已发布。点击“立即更新”即可安装。",
+    "waiting": "已有新版组件，正在等待兼容的 Builder 版本发布。",
+    "downloading": "正在下载并验证 Builder {version}…",
+    "installing": "正在安装 Builder {version}…",
+    "error": "未能完成更新，请重试。",
+    "current": "Builder 已是最新版本。",
+    "offline": "无法检查更新，请检查网络连接。",
+    "install": "立即更新",
+    "later": "稍后",
+    "retry": "重试",
+    "busy": "请等待当前任务完成后再更新。",
+    "save": "请先保存或关闭已打开的模块，再更新。",
+    "project": "请先完成项目创建或重命名，再更新。",
+    "settings": "请检查设置并保存所有更改后再更新。"
+  },
   "lang": {
     "label": "语言"
   },

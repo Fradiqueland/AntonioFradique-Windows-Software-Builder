@@ -11,6 +11,7 @@ let projectTransition = null;
 let contentMutation = null;
 let localeRequest = 0;
 const settingsWrites = new Set();
+let refreshUpdateBanner;
 
 function tRaw(key) {
   if (!key) return undefined;
@@ -56,6 +57,7 @@ async function setLanguage(lang, { persist = true } = {}) {
     I18N.dict = dict;
     I18N.ready = true;
     applyI18n();
+    refreshUpdateBanner?.();
     renderExportTarget();
     if (exportProgressState) renderExportProgress();
     renderProjectsList();
@@ -276,16 +278,155 @@ document.querySelectorAll('form.autosave').forEach((form) => {
   form.addEventListener('change', () => queueAutosave(form));
 });
 
+/* -------- Builder update banner -------- */
+function bindUpdateBanner(api) {
+  const panel = document.getElementById('update-banner');
+  const message = document.getElementById('update-message');
+  const detail = document.getElementById('update-detail');
+  const progress = document.getElementById('update-progress');
+  const action = document.getElementById('update-install');
+  const dismiss = document.getElementById('update-dismiss');
+  const check = document.getElementById('check-updates');
+  const editor = document.querySelector('.app');
+  let state = { status: 'idle' };
+  let dismissed = false;
+  let checking = false;
+  let preparing = false;
+  let warning = '';
+  let revision = 0;
+
+  const transferring = () => ['downloading', 'installing'].includes(state.status);
+  const versions = rows => (rows || []).map(([name, from, to]) =>
+    '\u2066' + ({ electron: 'Electron', ffmpeg: 'FFmpeg' }[name] || name) + ' ' + from + ' → ' + to + '\u2069'
+  ).join(' · ');
+
+  function render() {
+    const { status, next, changes, pending, manual, size } = state;
+    const busy = transferring();
+    const available = status === 'available' && !!next;
+    const downloading = status === 'downloading';
+    editor.inert = busy;
+    check.disabled = busy || preparing || checking || (status === 'checking' && !!manual);
+    check.setAttribute('aria-busy', String(checking || (status === 'checking' && !!manual)));
+    panel.hidden = !I18N.ready || dismissed || status === 'idle' ||
+      (!manual && !checking && ['checking', 'current', 'offline'].includes(status));
+    if (panel.hidden) return;
+    panel.dataset.status = status;
+    const title = t('updates.' + (warning || status)).replace('{version}', next || '');
+    if (message.textContent !== title) message.textContent = title;
+    const percent = Math.max(0, Math.min(100, Math.floor(state.percent || 0)));
+    const parts = [];
+    if (available) {
+      if (warning) parts.push('Builder ' + next);
+      if (size > 0) parts.push(Math.ceil(size / 1048576) + ' MiB');
+      if (changes?.length) parts.push(versions(changes));
+    }
+    if (status === 'waiting') parts.push(versions(pending));
+    if (downloading) parts.push(percent + '%');
+    detail.textContent = parts.join(' · ');
+    progress.hidden = !downloading;
+    if (downloading) progress.value = percent;
+    action.hidden = !available && !['offline', 'error'].includes(status);
+    action.disabled = preparing || checking;
+    action.textContent = t(available ? 'updates.install' : 'updates.retry');
+    dismiss.hidden = busy && (!downloading || !api.cancelUpdate);
+    dismiss.disabled = preparing;
+    dismiss.textContent = t(downloading ? 'common.cancel' : available ? 'updates.later' : 'common.close');
+  }
+
+  function receive(value) {
+    if (!value?.status) return;
+    revision++;
+    state = value;
+    dismissed = false;
+    warning = '';
+    render();
+  }
+
+  // A slow initial IPC reply must not replace a more recent progress event.
+  async function request(operation) {
+    const before = revision;
+    try {
+      const result = await operation();
+      if (before === revision) receive(result);
+    } catch {
+      if (before === revision) receive({ status: 'error', manual: true });
+    }
+  }
+
+  async function manualCheck() {
+    if (checking || preparing || transferring()) return;
+    checking = true;
+    receive({ status: 'checking', manual: true });
+    await request(() => api.checkUpdates());
+    checking = false;
+    render();
+  }
+
+  function canRestart() {
+    if (projectTransition || contentMutation || exportInProgress || portableOperation || dyn.iptv.load?.disabled) {
+      warning = 'busy';
+    } else if (editorRevision !== savedEditorRevision && !contentForm.classList.contains('hidden')) {
+      warning = 'save';
+      goToTab('content');
+      moduleTitle.focus();
+    } else if (projectNewName.value.trim() || projectsListEl.querySelector('.project-rename')) {
+      warning = 'project';
+      goToTab('projetos');
+    } else return true;
+    render();
+    return false;
+  }
+
+  async function install() {
+    if (preparing || checking || transferring()) return;
+    if (state.status !== 'available' || !state.next) return manualCheck();
+    if (!canRestart()) return;
+    const next = state.next;
+    preparing = true;
+    render();
+    try {
+      if (!await flushPendingSettings() || pendingSettings.size || settingsWrites.size) {
+        warning = 'settings';
+        return;
+      }
+      if (!canRestart() || state.status !== 'available' || state.next !== next) return;
+      // From this point until cancellation/failure or installer handoff, the
+      // editor cannot accept another edit that would be lost on restart.
+      receive({ status: 'downloading', next, percent: 0 });
+      preparing = false;
+      render();
+      await request(() => api.installUpdate(next));
+    } catch {
+      warning = 'settings';
+    } finally {
+      preparing = false;
+      render();
+    }
+  }
+
+  check.addEventListener('click', manualCheck);
+  action.addEventListener('click', install);
+  dismiss.addEventListener('click', async () => {
+    if (state.status === 'downloading' && api.cancelUpdate) {
+      dismiss.disabled = true;
+      await request(() => api.cancelUpdate());
+      render();
+    } else if (!transferring()) {
+      dismissed = true;
+      render();
+      check.focus({ preventScroll: true });
+    }
+  });
+  api.onUpdateState?.(receive);
+  if (api.getUpdateState) request(() => api.getUpdateState());
+  return render;
+}
+
 /* -------- Language dropdown + corner links -------- */
 document.addEventListener('DOMContentLoaded', () => {
   const verEl = document.querySelector('.sidebar-footer .version');
-  const updates = document.getElementById('check-updates');
-  if (updates && window.icurator?.checkUpdates) updates.addEventListener('click', async () => {
-    updates.disabled = true;
-    updates.setAttribute('aria-busy', 'true');
-    try { await window.icurator.checkUpdates(); }
-    finally { updates.disabled = false; updates.removeAttribute('aria-busy'); }
-  });
+  if (window.icurator?.checkUpdates) refreshUpdateBanner = bindUpdateBanner(window.icurator);
   if (verEl && window.icurator && window.icurator.version) verEl.textContent = 'v' + window.icurator.version;
 
   const sel = document.getElementById('lang-select');
@@ -814,6 +955,7 @@ let portableStatus = null;
 let portableHostPlatform = '';
 let activeDynamicType = '';
 let editorRevision = 0;
+let savedEditorRevision = 0;
 let iptvRequest = 0;
 let galleryItems = [];       // current gallery editor items ({kind:'existing'|'new', ...})
 let iptvChannels = [];       // resolved channels for the module being edited (non-manual sources)
@@ -1022,6 +1164,7 @@ function renderTypeCards() {
       card.querySelector('.type-card-desc').textContent = typeDesc(type);
       card.addEventListener('click', () => {
         hideAndroidInformation();
+        if (moduleType.value !== type) editorRevision++;
         moduleType.value = type;
         showDynamicGroup(type);
         const first = document.querySelector('[data-dyn="' + type + '"] input:not([type=hidden]), [data-dyn="' + type + '"] textarea, [data-dyn="' + type + '"] select');
@@ -1082,6 +1225,7 @@ function clearEditor() {
   hideAndroidInformation();
   editorGeneration++;
   editorRevision++;
+  savedEditorRevision = editorRevision;
   iptvRequest++;
   pendingFilesByType.clear();
   editingId = null;

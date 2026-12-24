@@ -95,8 +95,10 @@ if (isViewer) {
   app.setName('LaunchBox Builder');
 }
 
+const installCheck = !isViewer && app.isPackaged && process.argv.includes('--wsmb-check-install');
 const ownsViewerInstance = !(isViewer && app.isPackaged && process.argv.includes('--wsmb-cached')) || app.requestSingleInstanceLock();
-if (!ownsViewerInstance) app.quit();
+const ownsBuilder = isViewer || !app.isPackaged || app.requestSingleInstanceLock({ installCheck });
+if (!ownsViewerInstance || !ownsBuilder) app.quit();
 
 /* O User-Agent predefinido do Electron inclui "LaunchBox Viewer/1.x" e
  * "Electron/32". O YouTube (e outros serviços Google) servem um leitor
@@ -338,6 +340,21 @@ const DEFAULT_CONFIG = {
 
 let builderWindow = null;
 let viewerWindow = null;
+let editorRequested = !installCheck;
+let readyToOpen = false;
+if (!isViewer && ownsBuilder && app.isPackaged) {
+  app.on('second-instance', (_event, args, _cwd, data) => {
+    if (data?.installCheck || args.includes('--wsmb-check-install')) return;
+    // Setup can still be checking for components when the user clicks Finish.
+    // Keep the request and do not open a second copy against the same projects.
+    editorRequested = true;
+    if (!readyToOpen) return;
+    if (!builderWindow) return createBuilderWindow();
+    if (builderWindow.isMinimized()) builderWindow.restore();
+    builderWindow.show();
+    builderWindow.focus();
+  });
+}
 if (isViewer && ownsViewerInstance && process.argv.includes('--wsmb-cached')) app.on('second-instance', () => {
   if (viewerWindow && !viewerWindow.isDestroyed()) { if (viewerWindow.isMinimized()) viewerWindow.restore(); viewerWindow.show(); viewerWindow.focus(); }
 });
@@ -829,7 +846,10 @@ function createBuilderWindow() {
     if (app.isPackaged) checkComponents('startup').catch(() => {});
   });
   loadBuilderPage(builderWindow);
-  builderWindow.on('closed', () => { builderWindow = null; });
+  builderWindow.on('closed', () => {
+    checkComponents?.cancel();
+    builderWindow = null;
+  });
 }
 
 /* Menu de contexto nativo (botão direito) para Cortar/Copiar/Colar nos
@@ -2366,7 +2386,7 @@ async function locateMacProject() {
 
 let checkComponents;
 app.whenReady().then(async () => {
-  if (!ownsViewerInstance) return;
+  if (!ownsViewerInstance || !ownsBuilder) return;
   if (isViewer) {
     if (!await locateMacProject()) { app.quit(); return; }
     if (app.isPackaged && process.platform === 'win32') {
@@ -2390,22 +2410,48 @@ app.whenReady().then(async () => {
     }
     createViewerWindow({ standalone: true });
   } else {
-    const installing = process.argv.includes('--wsmb-check-install');
     const pkg = require('./package.json');
+    const { cleanupUpdates, consumeMacRestart } = require('./src/builder/update-launcher');
+    if (app.isPackaged) await cleanupUpdates(app, pkg.version);
+    if (installCheck && process.platform === 'darwin' && await consumeMacRestart(app, pkg.version)) editorRequested = true;
     const current = { ...(pkg.components || require('./build-configs/components.cjs')), electron: process.versions.electron };
     if (process.platform === 'darwin') delete current.rcedit;
     checkComponents = require('./src/builder/update-dialog').createChecker({
       app, shell, dialog, getWindow: () => builderWindow, current, version: pkg.version,
-      language: () => installing ? app.getLocale() : readConfig().language || 'pt'
+      language: () => !readyToOpen ? app.getLocale() : readConfig().language || 'pt',
+      canInstall: () => app.isPackaged && !exportBusy,
+      installationNotice: options => require('./src/builder/install-notice')(BrowserWindow, options)
     });
-    if (installing) {
-      try { await checkComponents('install'); } finally { app.quit(); }
-      return;
+    if (installCheck) {
+      try {
+        const status = await checkComponents('install');
+        if (status.status === 'installing') { app.quit(); return; }
+        if (status.status === 'waiting' && !editorRequested) {
+          const { Notification } = require('electron');
+          const strings = require('./src/builder/update-text.json');
+          const copy = strings[app.getLocale().split(/[-_]/)[0]] || strings.en;
+          if (Notification.isSupported()) new Notification({ title: pkg.build?.productName || 'Windows & Mac Software Builder', body: copy[6] }).show();
+        }
+      } catch (error) { console.warn('Installation check:', error.message); }
+      if (!editorRequested) { app.quit(); return; }
     }
     handleTrustedIpc('updates:check', () => checkComponents('manual'));
+    handleTrustedIpc('updates:state', () => checkComponents.getState());
+    handleTrustedIpc('updates:cancel', () => checkComponents.cancel());
+    handleTrustedIpc('updates:install', (_event, next) => {
+      assertBuilder();
+      if (typeof next !== 'string' || !app.isPackaged) throw Error('A packaged Builder is required');
+      return checkComponents.install(next);
+    });
     initProjects();
     readConfig();
+    readyToOpen = true;
     createBuilderWindow();
+    if (app.isPackaged) {
+      setInterval(() => {
+        if (builderWindow && !exportBusy) checkComponents('periodic').catch(() => {});
+      }, 6 * 60 * 60 * 1000).unref();
+    }
   }
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -2420,6 +2466,7 @@ app.whenReady().then(async () => {
 });
 
 app.on('window-all-closed', () => {
+  if (installCheck && !readyToOpen) return;
   if (process.platform !== 'darwin') app.quit();
 });
 

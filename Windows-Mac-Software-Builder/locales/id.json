@@ -4,6 +4,23 @@
     "brand_title": "Windows & Mac Software Builder",
     "brand_sub": "Pembuat"
   },
+  "updates": {
+    "checking": "Memeriksa pembaruan…",
+    "available": "Builder {version} tersedia. Klik “Perbarui sekarang” untuk menginstal.",
+    "waiting": "Komponen baru menunggu rilis Builder yang kompatibel.",
+    "downloading": "Mengunduh dan memverifikasi Builder {version}…",
+    "installing": "Menginstal Builder {version}…",
+    "error": "Pembaruan gagal diselesaikan. Silakan coba lagi.",
+    "current": "Builder sudah diperbarui ke versi terbaru.",
+    "offline": "Tidak dapat memeriksa pembaruan. Periksa koneksi internet Anda.",
+    "install": "Perbarui sekarang",
+    "later": "Nanti",
+    "retry": "Coba lagi",
+    "busy": "Tunggu hingga tugas saat ini selesai sebelum memperbarui.",
+    "save": "Simpan atau tutup modul yang terbuka sebelum memperbarui.",
+    "project": "Selesaikan pembuatan atau penggantian nama proyek sebelum memperbarui.",
+    "settings": "Periksa pengaturan dan simpan semua perubahan sebelum memperbarui."
+  },
   "lang": {
     "label": "Bahasa"
   },

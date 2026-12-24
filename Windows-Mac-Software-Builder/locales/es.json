@@ -4,6 +4,23 @@
     "brand_title": "Windows & Mac Software Builder",
     "brand_sub": "Constructor"
   },
+  "updates": {
+    "checking": "Buscando actualizaciones…",
+    "available": "Builder {version} está disponible. Pulsa «Actualizar ahora» para instalarlo.",
+    "waiting": "Hay componentes nuevos pendientes de una versión compatible de Builder.",
+    "downloading": "Descargando y verificando Builder {version}…",
+    "installing": "Instalando Builder {version}…",
+    "error": "No se pudo completar la actualización. Vuelve a intentarlo.",
+    "current": "Builder está actualizado.",
+    "offline": "No se pudieron buscar actualizaciones. Comprueba tu conexión.",
+    "install": "Actualizar ahora",
+    "later": "Más tarde",
+    "retry": "Reintentar",
+    "busy": "Espera a que termine la tarea antes de actualizar.",
+    "save": "Guarda o cierra el módulo abierto antes de actualizar.",
+    "project": "Termina de crear el proyecto o de cambiarle el nombre antes de actualizar.",
+    "settings": "Revisa los ajustes. Guarda todos los cambios antes de actualizar."
+  },
   "lang": {
     "label": "Idioma"
   },
