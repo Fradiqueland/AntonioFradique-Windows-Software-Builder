@@ -1,4 +1,5 @@
 """Maintain fixed ZIP links without moving any version tag or promoting a pre-release."""
+import base64
 import hashlib
 import json
 import os
@@ -76,6 +77,25 @@ def download(assets, name):
         gh("api", BASE + "/releases/assets/" + str(item["id"]), "-H",
            "Accept: application/octet-stream", output=out)
     require(asset_ok(item, file), "GitHub digest mismatch: " + name)
+    return file
+
+
+def release_manual(commit):
+    # Keep arbitrary PDF bytes out of gh's text output transformations.
+    # The Contents API omits data for larger files. In that case read the
+    # Git blob by its object ID, still pinned to the tested release commit.
+    item = api("/contents/" + MANUAL.as_posix() + "?ref=" + commit)
+    require(item["type"] == "file" and re.fullmatch(r"[a-f0-9]{40}", item["sha"]),
+            "Unexpected tutorial entry")
+    blob = item if item.get("encoding") == "base64" else api("/git/blobs/" + item["sha"])
+    require(blob["encoding"] == "base64", "Missing PDF data")
+    data = base64.b64decode("".join(blob["content"].split()), validate=True)
+    header = b"blob %d\0" % len(data)
+    require(data.startswith(b"%PDF-") and len(data) == item["size"] and
+            hashlib.sha1(header + data).hexdigest() == item["sha"], "Tutorial download mismatch")
+    file = Path.cwd() / MANUAL.name
+    with file.open("xb") as out:
+        out.write(data)
     return file
 
 
@@ -166,10 +186,7 @@ def main():
     package = json.loads((MANUAL.parents[1] / "package.json").read_bytes())
     manual = MANUAL.resolve()
     if tuple(map(int, package["version"].split("."))) < tuple(map(int, version[1:].split("."))):
-        manual = Path.cwd() / MANUAL.name
-        with manual.open("xb") as out:
-            gh("api", BASE + "/contents/" + MANUAL.as_posix() + "?ref=" + commit,
-               "-H", "Accept: application/vnd.github.raw+json", output=out)
+        manual = release_manual(commit)
     signature = MARKER + version + " " + commit + " " + sha(manual) + " -->"
     names = {x[1] for x in TARGETS.values()} | {"Tutorial.zip", "SHA256SUMS.txt"}
     if channel:

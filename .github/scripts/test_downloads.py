@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import json
 import os
@@ -33,6 +34,25 @@ class DownloadTests(unittest.TestCase):
             self.assertEqual(f.read(pdf.name), pdf.read_bytes())
         with self.assertRaises(ValueError):
             d.archive(pdf, "unexpected.zip", b"MZ")
+
+    def test_release_tutorial_preserves_binary_data_and_checks_git_blob(self):
+        data = b"%PDF-1.6\n\xff\xfe\x00\x1b[0m\x80" * 10
+        sha = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+        item = dict(type="file", size=len(data), sha=sha)
+        encoded = dict(encoding="base64", content=base64.encodebytes(data).decode())
+        with patch.object(d, "api", return_value={**item, **encoded}) as api:
+            file = d.release_manual("tested")
+            api.assert_called_once_with("/contents/" + d.MANUAL.as_posix() + "?ref=tested")
+            self.assertEqual(file.read_bytes(), data)
+            file.unlink()
+        with patch.object(d, "api", side_effect=[item, encoded]) as api:
+            self.assertEqual(d.release_manual("tested").read_bytes(), data)
+            api.assert_called_with("/git/blobs/" + sha)
+            file.unlink()
+        with patch.object(d, "api", return_value={**item, **encoded, "sha": "0"*40}):
+            with self.assertRaisesRegex(ValueError, "Tutorial download mismatch"):
+                d.release_manual("tested")
+            self.assertFalse(file.exists())
 
     def test_mismatched_installer_fails(self):
         proof = dict(repository=d.REPO, platform="Windows", version="2.6.12", sourceSha="ref",
