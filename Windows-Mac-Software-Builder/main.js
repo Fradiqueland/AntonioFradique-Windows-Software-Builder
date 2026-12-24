@@ -340,12 +340,13 @@ const DEFAULT_CONFIG = {
 
 let builderWindow = null;
 let viewerWindow = null;
-let editorRequested = !installCheck;
+let editorRequested = !installCheck || process.argv.includes('--wsmb-open-editor');
+let reuseSetupResult = installCheck;
 let readyToOpen = false;
 if (!isViewer && ownsBuilder && app.isPackaged) {
   app.on('second-instance', (_event, args, _cwd, data) => {
     if (data?.installCheck || args.includes('--wsmb-check-install')) return;
-    // Setup can still be checking for components when the user clicks Finish.
+    // The user can open the desktop shortcut during the setup check.
     // Keep the request and do not open a second copy against the same projects.
     editorRequested = true;
     if (!readyToOpen) return;
@@ -843,7 +844,9 @@ function createBuilderWindow() {
   builderWindow.setMenuBarVisibility(false);
   attachContextMenu(builderWindow.webContents);
   builderWindow.webContents.once('did-finish-load', () => {
-    if (app.isPackaged) checkComponents('startup').catch(() => {});
+    // The renderer reads the existing setup result via updates:state.
+    if (reuseSetupResult) reuseSetupResult = false;
+    else if (app.isPackaged) checkComponents('startup').catch(() => {});
   });
   loadBuilderPage(builderWindow);
   builderWindow.on('closed', () => {
