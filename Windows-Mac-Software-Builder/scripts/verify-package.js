@@ -22,7 +22,9 @@ async function main() {
   for (const dependency of ['png-to-ico', 'pngjs', 'resedit', 'pe-library']) if (!hasAppFile('node_modules/' + dependency + '/package.json')) throw new Error('Builder lost its icon conversion dependency: ' + dependency);
   if (hasAppFile('node_modules/rcedit/package.json') === mac) throw new Error('Windows executable editing must be included only in the Windows Builder.');
   const lock = require('../package-lock.json');
-  for (const dependency of ['yauzl', 'yazl']) {
+  const expected = require('../build-configs/components.cjs');
+  if (!require('node:util').isDeepStrictEqual(bundledPackage.components, expected)) throw new Error('The packaged update manifest is inconsistent');
+  for (const dependency of ['yauzl', 'yazl', 'resedit', 'pe-library', 'png-to-ico', 'pngjs', ...(mac ? [] : ['rcedit'])]) {
     const relative = 'node_modules/' + dependency + '/package.json';
     const bundled = JSON.parse(mac
       ? asar.extractFile(path.join(resources, 'app.asar'), relative).toString()

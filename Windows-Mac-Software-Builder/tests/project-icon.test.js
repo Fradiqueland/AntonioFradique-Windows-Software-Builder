@@ -37,7 +37,7 @@ test('ICO bitmap and PNG frames decode on hosts that cannot load Windows ICO pat
   const pixels=new png({width:16,height:16});
   for(let i=0;i<pixels.data.length;i+=4){pixels.data[i]=200;pixels.data[i+1]=100;pixels.data[i+2]=50;pixels.data[i+3]=255;}
   pixels.data[3]=0; pixels.data[7]=128;
-  const pngBytes=png.sync.write(pixels), dib=await require('png-to-ico')([pngBytes]);
+  const pngBytes=png.sync.write(pixels), dib=await require('png-to-ico').default([pngBytes]);
   const file=path.join(f.root,'data/icon-source.ico');fs.writeFileSync(file,dib);
   const empty={isEmpty:()=>true},decoded={isEmpty:()=>false};let bitmap;
   const native={createFromPath:()=>empty,createFromBitmap:(data,size)=>{bitmap={data,...size};return decoded;},createFromBuffer:()=>decoded};

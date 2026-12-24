@@ -5,6 +5,8 @@
     "brand_sub": "Construtor"
   },
   "updates": {
+    "components": "O Builder {version} inclui as seguintes atualizações.",
+    "update_components": "Atualizar componentes",
     "checking": "A procurar atualizações…",
     "available": "O Builder {version} está disponível. Clique em «Atualizar agora» para instalar.",
     "waiting": "Há componentes mais recentes a aguardar uma versão compatível do Builder.",

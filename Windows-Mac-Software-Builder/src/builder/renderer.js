@@ -312,7 +312,8 @@ function bindUpdateBanner(api) {
       (!manual && !checking && ['checking', 'current', 'offline'].includes(status));
     if (panel.hidden) return;
     panel.dataset.status = status;
-    const title = t('updates.' + (warning || status)).replace('{version}', next || '');
+    const components = available && changes?.length > 0;
+    const title = t('updates.' + (warning || (components ? 'components' : status))).replace('{version}', next || '');
     if (message.textContent !== title) message.textContent = title;
     const percent = Math.max(0, Math.min(100, Math.floor(state.percent || 0)));
     const parts = [];
@@ -326,9 +327,10 @@ function bindUpdateBanner(api) {
     detail.textContent = parts.join(' · ');
     progress.hidden = !downloading;
     if (downloading) progress.value = percent;
-    action.hidden = !available && !['offline', 'error'].includes(status);
+    action.hidden = !available && !['offline', 'error', 'waiting'].includes(status);
     action.disabled = preparing || checking;
-    action.textContent = t(available ? 'updates.install' : 'updates.retry');
+    action.textContent = t(components ? 'updates.update_components' : available ? 'updates.install' :
+      status === 'waiting' ? 'app.check_updates' : 'updates.retry');
     dismiss.hidden = busy && (!downloading || !api.cancelUpdate);
     dismiss.disabled = preparing;
     dismiss.textContent = t(downloading ? 'common.cancel' : available ? 'updates.later' : 'common.close');

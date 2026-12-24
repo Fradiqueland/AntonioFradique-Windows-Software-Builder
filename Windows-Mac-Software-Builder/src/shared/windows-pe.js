@@ -10,7 +10,7 @@ async function iconFileBytes(icon) {
     if(image.isEmpty())throw new Error('Imagem de ícone inválida.');
     return require('./project-icon').imageToIco(image);
   }
-  if(path.extname(icon.absolute).toLowerCase()==='.png')return require('png-to-ico')(icon.absolute);
+  if(path.extname(icon.absolute).toLowerCase()==='.png')return require('png-to-ico').default(icon.absolute);
   throw new Error('A conversão de JPG requer o construtor Electron. Use PNG ou ICO.');
 }
 function brandExecutable(bytes,{name,icoBytes}) {

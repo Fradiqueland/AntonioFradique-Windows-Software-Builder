@@ -5,6 +5,8 @@
     "brand_sub": "বিল্ডার"
   },
   "updates": {
+    "components": "Builder {version} সংস্করণে এই আপডেটগুলি রয়েছে।",
+    "update_components": "উপাদান আপডেট করুন",
     "checking": "আপডেট খোঁজা হচ্ছে…",
     "available": "Builder {version} উপলভ্য। ইনস্টল করতে «এখনই আপডেট করুন» ক্লিক করুন।",
     "waiting": "নতুন উপাদানগুলোর জন্য Builder-এর সামঞ্জস্যপূর্ণ সংস্করণের অপেক্ষা চলছে।",

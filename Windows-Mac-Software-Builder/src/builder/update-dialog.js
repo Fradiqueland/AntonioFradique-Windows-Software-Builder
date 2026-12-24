@@ -9,7 +9,7 @@ const { launchInstaller } = require('./update-launcher');
 function createChecker({ app, shell, dialog, getWindow, language, current, version,
   service = updates, launch = launchInstaller, installationNotice, canInstall = () => true }) {
   let state = { status: 'idle' };
-  let active, manual, offer, transfer, controller;
+  let active, manual, offer, transfer, controller, pendingRelease = false;
   const alive = win => win && !win.isDestroyed();
   function publish(value) {
     state = value;
@@ -43,6 +43,7 @@ function createChecker({ app, shell, dialog, getWindow, language, current, versi
     }
     const { pending = [], partial } = result;
     offer = result.offer;
+    pendingRelease = !offer && pending.length > 0;
     if (!offer) {
       if (pending.length && (manual || installing || await firstNotice(pending))) {
         return publish({ status: 'waiting', manual, pending });
@@ -118,6 +119,7 @@ function createChecker({ app, shell, dialog, getWindow, language, current, versi
     return transfer;
   }
   run.getState = () => state;
+  run.awaitingRelease = () => pendingRelease;
   run.install = next => {
     if (transfer) return transfer;
     if (active || !offer || state.status !== 'available' || next !== offer.next ||

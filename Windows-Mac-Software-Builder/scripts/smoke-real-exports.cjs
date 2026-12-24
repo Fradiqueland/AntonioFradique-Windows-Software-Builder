@@ -601,7 +601,18 @@ async function main() {
     // Exercise the real cross-platform decoder, bypassing Windows' native ICO
     // path support so the Mac fallback is checked on both native hosts.
     const icoFile=path.join(temporary,'cross-platform-icon.ico');
-    fs.writeFileSync(icoFile,await appRequire('png-to-ico')(iconBytes));
+    fs.writeFileSync(icoFile,await appRequire('png-to-ico').default(iconBytes));
+    if (!mac) {
+      // Read back actual Windows resources. A warning and a fallback icon
+      // would otherwise let incompatible changes in either tool go unnoticed.
+      const stub = path.join(temporary, 'Branded icon test.exe');
+      fs.copyFileSync(packaged ? path.join(resources, 'sfx/7zsd_All_x64.sfx') : path.join(root, 'src/builder/bin/7zsd_All_x64.sfx'),stub);
+      await appRequire('rcedit').rcedit(stub, { icon: icoFile });
+      const pe = appRequire('resedit');
+      const { entries } = pe.NtExecutableResource.from(pe.NtExecutable.from(fs.readFileSync(stub), {ignoreCert:true}));
+      assert.ok(pe.Resource.IconGroupEntry.fromEntries(entries).some(g => g.getIconItemsFromEntries(entries).length >= 4));
+      report.checks.push('Windows icon converted, written by rcedit and read back with resedit');
+    }
     const decoded=icons.readIconImage(icoFile,{createFromPath:()=>nativeImage.createEmpty(),createFromBitmap:(bytes,size)=>nativeImage.createFromBitmap(bytes,size),createFromBuffer:bytes=>nativeImage.createFromBuffer(bytes)});
     assert.equal(decoded.isEmpty(),false);assert.deepEqual([...decoded.toBitmap().subarray(0,4)],[0x4a,0x2b,0xe0,0xff]);
     report.checks.push('shipped project icon helper applies the exported image through native Electron on this host');
