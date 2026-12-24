@@ -21,6 +21,9 @@
 html, body { height: 100%; }
 
 body {
+  display: flex;
+  flex-direction: column;
+  padding-block: 30px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
   color: var(--text-dark);
@@ -31,9 +34,8 @@ body {
 
 .app {
   display: flex;
-  height: calc(100vh - 60px);
-  width: 100vw;
-  margin: 30px 0;
+  min-height: 0;
+  flex: 1;
 }
 
 /* Sidebar */
@@ -142,6 +144,38 @@ body {
 .update-check:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 .update-check:disabled { cursor: progress; color: #cbd5e1; }
 .update-check:disabled::after { content: '…'; }
+#update-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px 22px;
+  background: #eff6ff;
+  color: #173d79;
+  border-bottom: 1px solid #bfdbfe;
+  max-height: 35vh;
+  overflow: auto;
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#update-banner[hidden], #update-banner [hidden] { display: none; }
+#update-banner[data-status="error"], #update-banner[data-status="offline"] {
+  background: #fff7ed;
+  color: #9a3412;
+  border-color: #fed7aa;
+}
+.update-symbol { flex: 0 0 28px; width: 28px; height: 28px; }
+.update-copy { min-width: 0; flex: 1 1 320px; overflow-wrap: anywhere; }
+#update-detail { color: #334155; font-size: 13px; white-space: pre-line; user-select: text; }
+#update-progress { display: block; width: 100%; margin-top: 6px; height: 10px; accent-color: var(--primary); }
+.update-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
+#update-banner button { padding: 8px 14px; font-size: 14px; }
+#update-banner button:focus-visible { outline: 3px solid #1346ae; outline-offset: 2px; }
+@media (max-width: 720px) {
+  #update-banner { padding: 10px 12px; }
+  .update-symbol { display: none; }
+}
 .version {
   margin-top: 10px;
   font-size: 11px;

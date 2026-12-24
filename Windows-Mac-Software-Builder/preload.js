@@ -11,6 +11,14 @@ contextBridge.exposeInMainWorld('icurator', {
   fileUrl: absolutePath => pathToFileURL(absolutePath).href,
   loadConfig: () => ipcRenderer.invoke('config:load'),
   checkUpdates: () => ipcRenderer.invoke('updates:check'),
+  getUpdateState: () => ipcRenderer.invoke('updates:state'),
+  installUpdate: next => ipcRenderer.invoke('updates:install', next),
+  cancelUpdate: () => ipcRenderer.invoke('updates:cancel'),
+  onUpdateState(callback) {
+    const listener = (_event, state) => callback(state);
+    ipcRenderer.on('updates:state', listener);
+    return () => ipcRenderer.removeListener('updates:state', listener);
+  },
   projectsList: () => ipcRenderer.invoke('projects:list'),
   projectsExportArchive: (id) => ipcRenderer.invoke('projects:exportArchive', { id }),
   projectsImportArchive: () => ipcRenderer.invoke('projects:importArchive'),

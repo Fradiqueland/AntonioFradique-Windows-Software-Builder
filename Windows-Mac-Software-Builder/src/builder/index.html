@@ -35,6 +35,22 @@
       </div>
     </div>
 
+    <section id="update-banner" hidden aria-labelledby="update-message">
+      <svg class="update-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 10a8 8 0 0 0-14-3L4 9m0 0V4m0 5h5M4 14a8 8 0 0 0 14 3l2-2m0 0v5m0-5h-5"/>
+      </svg>
+      <div class="update-copy">
+        <strong role="status" id="update-message" aria-atomic="true"></strong>
+        <div id="update-detail"></div>
+        <progress id="update-progress" hidden max="100" aria-labelledby="update-message"></progress>
+      </div>
+      <div class="update-actions">
+        <button type="button" class="btn btn-primary" id="update-install" hidden></button>
+        <button type="button" class="btn btn-ghost" id="update-dismiss"></button>
+      </div>
+    </section>
+
     <div class="app">
       <aside class="sidebar">
         <div class="brand">

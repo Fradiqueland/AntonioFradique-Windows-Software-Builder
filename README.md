@@ -47,6 +47,12 @@ https://github.com/Fradiqueland/AntonioFradique-Windows-Software-Builder/release
 
 </details>
 
+## Keep the Builder up to date
+
+The desktop Builder checks for updates at launch and every six hours while open. Use **Check for updates** in the sidebar at any time. Save your work and choose **Update now** in the banner. You can cancel the download before the installer starts.
+
+Windows reopens the Builder after installation. On macOS, follow the system installer prompts. Interactive setup also checks for newer components. The Builder downloads a verified package when compatible updates are available. Newer upstream components awaiting a tested release are listed separately.
+
 ## Build your first app
 
 Imagine a photography course with a video lesson, a gallery, a printable checklist and a set of practice files. Each item becomes a button in your app’s menu.
