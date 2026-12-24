@@ -19,7 +19,7 @@ function fixture(t, target = 'windows-x64') {
     return filename;
   }
   const source = Buffer.from('exact source fixture');
-  const lock = { schemaVersion: 1, sources: [{ name: 'fixture', file: 'fixture.tar.xz', url: 'https://example.invalid/fixture.tar.xz', sha256: digest(source) }] };
+  const lock = { schemaVersion: 1, sources: [{ name: 'ffmpeg', version: '9.1.0', file: 'fixture.tar.xz', url: 'https://example.invalid/fixture.tar.xz', sha256: digest(source) }] };
   write('sources/fixture.tar.xz', source);
   write('sources/recipe/scripts/build-ffmpeg.sh', '#!/bin/sh\n');
   write('sources/recipe/build-configs/ffmpeg-sources.json', JSON.stringify(lock));
@@ -103,12 +103,12 @@ test('binary hashes can account for signing but machine architecture is always v
 test('native smoke rejects an incompatible result and non-system Mac dependencies', t => {
   const f = fixture(t, 'mac-arm64');
   let nonSystem = false;
-  let incorrectVideo = false;
+  let incorrectVideo = false, runtimeVersion = '9.1';
   let smokeRuns = 0;
   const check = loadVerifier(f.lock, { platform: 'darwin', arch: 'arm64', spawnSync(executable, args) {
     let stdout = '';
     if (executable.endsWith('/otool')) stdout = 'ffmpeg:\n\t' + (nonSystem ? '/opt/homebrew/lib/libx264.dylib' : '/usr/lib/libSystem.B.dylib') + ' (compatibility version 1.0.0, current version 1.0.0)\n';
-    else if (args.includes('-version')) stdout = 'ffmpeg version fixture --enable-gpl --enable-libx264';
+    else if (args.includes('-version')) stdout = 'ffmpeg version ' + runtimeVersion + ' --enable-gpl --enable-libx264';
     else if (args.includes('-protocols')) stdout = 'Input:\nhttp\nhttps\ntls\nfile\npipe\n';
     else if (args.includes('-show_streams')) stdout = JSON.stringify({ streams: [
       { codec_type: 'video', codec_name: incorrectVideo ? 'hevc' : 'h264', width: 320, height: 240, pix_fmt: 'yuv420p', field_order: 'progressive', avg_frame_rate: '30/1' },
@@ -119,6 +119,9 @@ test('native smoke rejects an incompatible result and non-system Mac dependencie
   } });
   assert.equal(check(f.directory, { target: 'mac-arm64' }).smokeVerified, true);
   assert.equal(smokeRuns, 1);
+  runtimeVersion = '8.1.3';
+  assert.throws(() => check(f.directory, { target: 'mac-arm64' }), /binary version differs/);
+  runtimeVersion = '9.1';
   incorrectVideo = true;
   assert.throws(() => check(f.directory, { target: 'mac-arm64' }), /CPU transcode did not produce progressive/);
   nonSystem = true;

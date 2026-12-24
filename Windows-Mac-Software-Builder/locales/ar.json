@@ -5,6 +5,8 @@
     "brand_sub": "المُنشئ"
   },
   "updates": {
+    "components": "يتضمن Builder {version} التحديثات التالية.",
+    "update_components": "تحديث المكونات",
     "checking": "جارٍ البحث عن تحديثات…",
     "available": "يتوفر Builder {version}. انقر على «التحديث الآن» للتثبيت.",
     "waiting": "تتوفر إصدارات أحدث للمكونات بانتظار إصدار متوافق من Builder.",

@@ -55,15 +55,26 @@ test('Update banner offers app-only versions, survives locale changes and can be
   assert.match(ui.detail.textContent, /Electron 45\.7\.0 → 46\.0\.0/);
 });
 
-test('Startup is quiet when offline, registry notices have no install button, and manual checks allow retry', async () => {
+test('Startup is quiet when offline, pending components can be checked again, and manual checks allow retry', async () => {
   const ui = screen();
   for (const status of ['offline', 'current', 'checking']) {
     ui.api.emit({ status });
     assert.equal(ui.panel.hidden, true);
   }
   ui.api.emit({ status: 'waiting', pending: [['hls.js','1.0.0','1.0.1']] });
-  assert.equal(ui.install.hidden, true);
+  assert.equal(ui.install.hidden, false);
+  assert.equal(ui.install.textContent, require('../locales/en.json').app.check_updates);
   assert.match(ui.detail.textContent, /hls.js/);
+  ui.api.checkUpdates = async () => ({ ...offer, changes:[['ffmpeg','8.1.3','9.1.0']] });
+  await ui.install.click();
+  for (const lang of ['en','pt','es','fr','hi','ar','zh','bn','ru','id']) {
+    ui.ctx.locale = lang;
+    ui.render();
+    assert.equal(ui.install.textContent, require('../locales/'+lang+'.json').updates.update_components);
+    assert.match(ui.msg.textContent, /2\.6\.13/);
+    assert.match(ui.detail.textContent, /FFmpeg 8\.1\.3 → 9\.1\.0/);
+  }
+  ui.ctx.locale='en';
   ui.api.checkUpdates = async () => ({ status: 'offline', manual: true });
   await ui.check.click();
   assert.equal(ui.panel.hidden, false);

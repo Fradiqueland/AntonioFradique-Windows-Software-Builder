@@ -405,7 +405,7 @@ test('APK references cannot produce an export or stage without a validated inclu
 test('the production source lock matches the pinned native build hashes and bounded exact archive sizes', () => {
   const buildLock = require('../build-configs/ffmpeg-sources.json');
   assert.deepEqual(FFMPEG_SOURCE_LOCK.map(({ file, sha256 }) => ({ file, sha256 })), buildLock.sources.map(({ file, sha256 }) => ({ file, sha256 })));
-  assert.equal(FFMPEG_SOURCE_LOCK.reduce((sum, source) => sum + source.size, 0), 12580755);
+  assert.equal(FFMPEG_SOURCE_LOCK.reduce((sum, source) => sum + source.size, 0), 13406251);
   assert.equal(Object.isFrozen(FFMPEG_SOURCE_LOCK), true);
   assert.ok(FFMPEG_SOURCE_LOCK.every(Object.isFrozen));
 });

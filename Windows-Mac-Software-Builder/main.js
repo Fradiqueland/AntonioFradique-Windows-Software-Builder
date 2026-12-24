@@ -885,7 +885,7 @@ async function buildIcoFromSource(sourceAbs, outIcoPath) {
   if (ext === '.ico') { fs.copyFileSync(sourceAbs, outIcoPath); return outIcoPath; }
   const img = nativeImage.createFromPath(sourceAbs);
   if (img.isEmpty()) throw new Error('Imagem de ícone inválida ou formato não suportado (use .png, .jpg ou .ico): ' + sourceAbs);
-  const pngToIco = require('png-to-ico');
+  const { default: pngToIco } = require('png-to-ico');
   const sizes = [256, 128, 64, 48, 32, 16];
   const buffers = sizes
     .map((s) => img.resize({ width: s, height: s, quality: 'best' }).toPNG())
@@ -908,7 +908,7 @@ async function stampSfxIcon(stubPath, iconSourceAbs, tmpDir, send) {
     await buildIcoFromSource(iconSourceAbs, icoPath);
     const stampedStub = path.join(tmpDir, 'sfx-stub-stamped.exe');
     fs.copyFileSync(stubPath, stampedStub);
-    const rcedit = require('rcedit');
+    const { rcedit } = require('rcedit');
     await rcedit(stampedStub, { icon: icoPath });
     send('Ícone personalizado aplicado ao executável final.', 'success');
     return stampedStub;
@@ -2453,9 +2453,15 @@ app.whenReady().then(async () => {
     readyToOpen = true;
     createBuilderWindow();
     if (app.isPackaged) {
+      // A newer upstream version can become installable while the editor is open.
+      // Keep watching for a verified package even after a notice is dismissed.
+      let hours = 0;
       setInterval(() => {
-        if (builderWindow && !exportBusy) checkComponents('periodic').catch(() => {});
-      }, 6 * 60 * 60 * 1000).unref();
+        hours++;
+        if (!builderWindow || exportBusy || (hours < 6 && !checkComponents.awaitingRelease())) return;
+        hours = 0;
+        checkComponents('periodic').catch(() => {});
+      }, 60 * 60 * 1000).unref();
     }
   }
   app.on('activate', () => {

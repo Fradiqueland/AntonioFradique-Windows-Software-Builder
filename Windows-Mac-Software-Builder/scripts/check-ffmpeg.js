@@ -110,7 +110,7 @@ function checkFFmpeg(directory, { target, smoke = true, verifyBinaryHashes = fal
   for (const source of lock.sources) {
     if (typeof source.file !== 'string' || path.basename(source.file) !== source.file || !/^[a-f0-9]{64}$/.test(source.sha256)) fail('invalid source lock entry.');
     const matching = manifest.sources.filter(item => item.name === source.name);
-    if (matching.length !== 1 || ['file', 'url', 'sha256'].some(key => matching[0][key] !== source[key])) fail('source provenance differs from the lock: ' + source.name);
+    if (matching.length !== 1 || ['version', 'file', 'url', 'sha256'].some(key => matching[0][key] !== source[key])) fail('source provenance differs from the lock: ' + source.name);
     if (sha256(regularFile(directory, 'sources/' + source.file)) !== source.sha256) fail('source archive checksum mismatch: ' + source.file);
   }
   regularFile(directory, 'sources/recipe/scripts/build-ffmpeg.sh');
@@ -146,6 +146,9 @@ function checkFFmpeg(directory, { target, smoke = true, verifyBinaryHashes = fal
   if (smoke) {
     if (target === 'windows-x64' ? process.platform !== 'win32' || process.arch !== 'x64' : process.platform !== 'darwin' || (target === 'mac-x64' && process.arch !== 'x64') || (target === 'mac-arm64' && process.arch !== 'arm64')) fail('native smoke verification must run on the target operating system and architecture.');
     const version = run(binaries.ffmpeg, ['-version'], 'version check');
+    const expectedVersion = manifest.sources.find(s => s.name === 'ffmpeg').version;
+    const shippedVersion = /^ffmpeg version (\d+\.\d+(?:\.\d+)?)(?:\s|$)/.exec(version)?.[1];
+    if (!shippedVersion || (shippedVersion.split('.').length === 2 ? shippedVersion + '.0' : shippedVersion) !== expectedVersion) fail('binary version differs from the component manifest');
     if (!version.includes('--enable-gpl') || !version.includes('--enable-libx264')) fail('build must enable GPL and libx264.');
     const protocols = new Set(run(binaries.ffmpeg, ['-hide_banner', '-protocols'], 'protocol check').split(/\s+/));
     for (const protocol of ['http', 'https', 'tls', 'file', 'pipe']) if (!protocols.has(protocol)) fail('required protocol is unavailable: ' + protocol);

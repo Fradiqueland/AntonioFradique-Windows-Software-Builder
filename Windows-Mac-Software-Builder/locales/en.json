@@ -5,6 +5,8 @@
     "brand_sub": "Builder"
   },
   "updates": {
+    "components": "Builder {version} includes the following component updates.",
+    "update_components": "Update components",
     "checking": "Checking for updates…",
     "available": "Builder {version} is available. Update now to install the new version.",
     "waiting": "New component versions are awaiting a compatible Builder release.",

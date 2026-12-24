@@ -5,6 +5,8 @@
     "brand_sub": "बिल्डर"
   },
   "updates": {
+    "components": "Builder {version} में ये अपडेट शामिल हैं।",
+    "update_components": "घटक अपडेट करें",
     "checking": "अपडेट खोजे जा रहे हैं…",
     "available": "Builder {version} उपलब्ध है। इंस्टॉल करने के लिए «अभी अपडेट करें» पर क्लिक करें।",
     "waiting": "नए घटकों के लिए Builder के संगत संस्करण की प्रतीक्षा है।",

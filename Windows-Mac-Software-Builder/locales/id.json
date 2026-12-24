@@ -5,6 +5,8 @@
     "brand_sub": "Pembuat"
   },
   "updates": {
+    "components": "Builder {version} menyertakan pembaruan berikut.",
+    "update_components": "Perbarui komponen",
     "checking": "Memeriksa pembaruan…",
     "available": "Builder {version} tersedia. Klik “Perbarui sekarang” untuk menginstal.",
     "waiting": "Komponen baru menunggu rilis Builder yang kompatibel.",

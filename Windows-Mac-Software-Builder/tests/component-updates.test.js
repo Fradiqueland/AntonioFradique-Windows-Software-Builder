@@ -198,6 +198,7 @@ test('Offline does not launch anything, manual checks provide feedback and pendi
   assert.equal(c.opened.length+c.errors.length,0);
   const d=checker(t,{checkResult:()=>({pending:[['electron','44.0.0','45.0.0']]})});
   assert.equal((await d.run()).status,'waiting');
+  assert.equal(d.run.awaitingRelease(),true);
   assert.equal((await d.run()).status,'idle');
   assert.equal((await d.run('manual')).status,'waiting');
 });
@@ -217,4 +218,22 @@ test('Cancel returns to the available banner. A failed launch leaves the editor 
   assert.equal((await b.run.install(next)).status,'error');
   assert.equal(b.quits,0);
   assert.equal((await b.run('manual')).status,'available');
+});
+
+test('A pending component unlocks the one-click update only when its verified build arrives',async t=>{
+  let released = false;
+  const c=checker(t,{checkResult:async()=>released ?
+    check({version,current,request:fixture().request,platform:'win32'}) :
+    {pending:[['electron','44.0.0','45.0.0']]}});
+  assert.equal((await c.run()).status,'waiting');
+  assert.equal((await c.run('periodic')).status,'idle');
+  assert.equal(c.run.awaitingRelease(),true);
+  assert.equal(c.opened.length,0);
+  released = true;
+  const available = await c.run('periodic');
+  assert.equal(available.status,'available');
+  assert.equal(c.run.awaitingRelease(),false);
+  assert.equal(c.opened.length,0);
+  await c.run.install(available.next);
+  assert.equal(c.opened.length,1);
 });

@@ -75,6 +75,8 @@ async function publish({ applicationRoot = root, context = checkedContext() } = 
     '<!-- WSMB-components-v1 ' + JSON.stringify(require('../build-configs/components.cjs')) + ' -->',
     'Windows & Mac Software Builder ' + version + ' — native Windows x64 and universal Mac installers.',
     '',
+    'This release upgrades FFmpeg to 9.1, png-to-ico to 3.0.2, resedit to 3.1.1 and the Windows-only rcedit to 5.0.2. The banner checks hourly for a tested package while newer components are pending. Choose **Update components** to install it once available.',
+    '',
     'The Builder checks for verified updates at startup and every six hours. Choose **Update now** in the banner to download and verify a release, including a version with no component changes. Windows reopens the editor after installation. On Mac, follow the system installer prompts. Save any open module before updating.',
     '',
     'Interactive setup checks for updated components. A newer compatible Builder package can update them together. Closing the setup download window cancels the transfer. Upstream versions without a tested package are listed for information only.',
